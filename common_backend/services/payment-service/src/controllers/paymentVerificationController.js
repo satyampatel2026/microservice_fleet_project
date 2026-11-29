@@ -1,6 +1,7 @@
 const { createHmac, timingSafeEqual } = require("node:crypto");
 const db = require("../model/db");
 const { fetchRazorpayPayment } = require("../services/razorpayService");
+const { sendPaymentEmails } = require("../services/paymentEmailService");
 
 async function verifyPayment(req, res) {
   const { orderId } = req.params;
@@ -81,7 +82,7 @@ async function verifyPayment(req, res) {
       return res.json({ success: true, status: "pending" });
     }
 
-    await db.execute(
+    const [result]=await db.execute(
       `UPDATE service_payments
        SET razorpay_payment_id = ?
        WHERE razorpay_order_id = ? AND razorpay_payment_id IS NULL`,
@@ -96,7 +97,21 @@ async function verifyPayment(req, res) {
     if (saved?.razorpay_payment_id !== paymentId) {
       return res.status(409).json({ message: "Payment could not be matched to the order" });
     }
+   if (result.affectedRows === 1) {
+  try {
+    const { partnerId } = await quoteResponse.json();
 
+    await sendPaymentEmails({
+      clientUrl,
+      clientId: req.clientId,
+      partnerId,
+      orderId,
+      amountPaise: payment.amount,
+    });
+  } catch (error) {
+    console.error("Payment email:", error.message);
+  }
+}
     return res.json({ success: true, status: "paid" });
   } catch (error) {
     console.error("Verify Razorpay payment:", error.message);

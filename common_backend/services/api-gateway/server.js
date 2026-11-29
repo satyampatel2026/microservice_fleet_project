@@ -54,6 +54,9 @@ app.use(
     "/api/client/forgot-password",
     "/api/client/verify-otp",
     "/api/client/reset-password",
+    "/api/client/google/link",
+    "/api/client/google/login",
+    "/api/client/google/signup",
   ],
   proxyTo(process.env.AUTH_SERVICE_URL)
 );  

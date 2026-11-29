@@ -1,10 +1,10 @@
 const authDb = require("../model/authDb");
+const { sendEmail } = require("../services/emailService");
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 const axios = require("axios");
 
-const CLIENT_SERVICE_URL =
-  process.env.CLIENT_SERVICE_URL || "http://localhost:5004";
+const CLIENT_SERVICE_URL =process.env.CLIENT_SERVICE_URL || "http://localhost:5004";
 
 const registerClient = async (req, res) => {
   const {
@@ -228,6 +228,17 @@ const registerClient = async (req, res) => {
    } catch (notificationError) {
   console.error("Welcome notification failed:", notificationError.message);
   }
+  await sendEmail({
+  to: normalizedEmail,
+  subject: "Welcome to FleetRova",
+  text: [
+  "Hello,",
+  "Thank you for registering with FleetRova. Your client account has been created.",
+  "Sign in to submit a service request and track its progress.",
+].join("\n\n"),
+}).catch((error) => {
+  console.error("Client welcome email:", error.message);
+});
     return res.status(201).json({
       success: true,
       message: "Client registered successfully",

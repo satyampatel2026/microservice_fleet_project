@@ -68,3 +68,15 @@ export async function updateClientProfile(formData) {
 export async function uploadClientPhoto(formData) {
   return request("/profile/photo", "POST", formData);
 }
+
+export async function linkGoogleAccount(credential) {
+  return request("/google/link", "POST", { credential });
+}
+
+export async function loginWithGoogle(credential) {
+  return request("/google/login", "POST", { credential });
+}
+
+export async function signupWithGoogle(credential) {
+  return request("/google/signup", "POST", { credential });
+}

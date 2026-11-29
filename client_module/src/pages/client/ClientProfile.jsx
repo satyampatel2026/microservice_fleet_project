@@ -3,7 +3,8 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import Swal from "sweetalert2";
 import { Pencil, Upload, Loader2, Save, UserRound, X } from "lucide-react";
-import { getClientProfile, updateClientProfile, uploadClientPhoto } from "../../services/clientService";
+import { getClientProfile, updateClientProfile, uploadClientPhoto,linkGoogleAccount} from "../../services/clientService";
+import GoogleButton from "../../components/auth/GoogleButton";
 const Toast = Swal.mixin({
   toast: true,
   position: "top-end",
@@ -27,6 +28,8 @@ export default function ClientProfile() {
   const [preview, setPreview] = useState("");
   const [photoError, setPhotoError] = useState("");
   const [imageFailed, setImageFailed] = useState(false);
+  const [googleLinking, setGoogleLinking] = useState(false);
+const [googleLinkMessage, setGoogleLinkMessage] = useState("");
   const fileRef = useRef(null);
   useEffect(() => {
     let cancelled = false;
@@ -77,7 +80,7 @@ export default function ClientProfile() {
       gender: Yup.string().oneOf(["", "male", "female", "other"], "Select a valid gender"),
       company_name: Yup.string().trim().min(2, "Minimum 2 characters").max(150, "Maximum 150 characters"),
       business_type: Yup.string().trim().max(60, "Maximum 60 characters"),
-      gstin: Yup.string().trim().uppercase().required("GSTIN is required").matches(/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/, "Enter valid GSTIN"),
+      gstin: Yup.string().trim().uppercase().test("valid-gstin","Enter valid GSTIN",(value) =>!value ||/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(value)),
       pan_number: Yup.string().trim().uppercase().required("PAN is required").matches(/^[A-Z]{5}[0-9]{4}[A-Z]$/, "Enter valid PAN"),
       aadhaar_number: Yup.string().required("Aadhar No. is required").matches(/^[2-9][0-9]{11}$/, "Enter valid 12 digit Aadhaar")
     }),
@@ -120,6 +123,29 @@ export default function ClientProfile() {
       }
     }
   });
+  async function handleGoogleLink(credential) {
+  if (googleLinking) return;
+
+  setGoogleLinking(true);
+  setGoogleLinkMessage("");
+
+  try {
+    await linkGoogleAccount(credential);
+    setGoogleLinkMessage("Google account linked successfully.");
+    Toast.fire({
+      icon: "success",
+      title: "Google account linked successfully",
+    });
+  } catch (error) {
+    setGoogleLinkMessage(error.message);
+    Toast.fire({
+      icon: "error",
+      title: error.message || "Unable to link Google account",
+    });
+  } finally {
+    setGoogleLinking(false);
+  }
+}
   function choosePhoto(event) {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -206,6 +232,27 @@ export default function ClientProfile() {
                   </div>}
                   {photoError && <p role="alert" className="mt-2 text-[11px] text-red-600">{photoError}</p>}
                 </div>
+                <div className="w-full border-t border-white/10 pt-3 sm:ml-auto sm:w-[240px] sm:border-t-0 sm:pt-0">
+  <p className="text-xs font-semibold text-gray-200">
+    Connect Google account
+  </p>
+
+  <p className="my-2 text-[11px] text-gray-400">
+    Link Google to your client account.
+  </p>
+
+  <GoogleButton
+    text="continue_with"
+    onCredential={handleGoogleLink}
+    disabled={googleLinking}
+  />
+
+  {googleLinkMessage && (
+    <p role="status" className="mt-2 text-xs text-gray-300">
+      {googleLinkMessage}
+    </p>
+  )}
+</div>  
               </div>
 
               {/* Reference ki tarah compact two-column form. */}
@@ -287,7 +334,7 @@ export default function ClientProfile() {
                 <button type="button" disabled={!changed} onClick={resetChanges} className="rounded-lg border border-white/10 bg-[#121724] px-3 py-2.5 text-xs font-medium text-gray-300 hover:bg-white/[0.03] disabled:opacity-40">Reset</button>
               </div>
             </fieldset>
-          </form>}
+          </form>}      
       </div>
     </>;
 }

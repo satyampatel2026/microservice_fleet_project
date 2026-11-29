@@ -6,12 +6,11 @@ const { logoutUser } = require("../controllers/logoutController");
 const { loginUserV2,} = require("../controllers/adminAuthV2Controller");
 
 const authMiddleware = require("../middlewares/authMiddleware");
-const verifyCaptcha = require("../middlewares/verifyCaptcha");
 const createLoginRateLimiter =require("../middlewares/loginRateLimiter");
 const adminLoginLimiter = createLoginRateLimiter();
 
 // Admin Login
-adminAuthRouter.post("/api/admin/login",adminLoginLimiter,verifyCaptcha,loginUserV2);
+adminAuthRouter.post("/api/admin/login",adminLoginLimiter,loginUserV2);
 adminAuthRouter.post("/api/admin/logout",logoutUser);
 
 // Admin authentication check

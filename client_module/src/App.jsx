@@ -24,6 +24,7 @@ import VehicleTracking from "./pages/client/VehicleTracking";
 import ClientTrips from "./pages/client/ClientTrips";
 import ClientServiceRequests from "./pages/client/ClientServiceRequests";
 import ClientReports from "./pages/client/ClientReports";
+import ClientVerifiedRoute from "./components/client/ClientVerifiedRoute";
 
 function Home() {
   return (
@@ -53,16 +54,20 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        
         <Route element={<ClientProtectedRoute />}>
   <Route path="/client" element={<ClientLayout />}>
-    <Route path="dashboard" element={<ClientDashboard />} />
-      <Route path="profile" element={<ClientProfile />} />
-      <Route path="vehicles" element={<ClientVehicles />} />
+    <Route path="profile" element={<ClientProfile />} />
+    <Route path="vehicles" element={<ClientVehicles />} />
+
+    <Route element={<ClientVerifiedRoute />}>
+      <Route path="dashboard" element={<ClientDashboard />} />
       <Route path="tracking" element={<VehicleTracking />} />
-      <Route path="drivers" element={<ClientDrivers/>}/>
-      <Route path="trips"  element={<ClientTrips/>}/>
-      <Route path="services" element={<ClientServiceRequests/>}/>
+      <Route path="drivers" element={<ClientDrivers />} />
+      <Route path="trips" element={<ClientTrips />} />
+      <Route path="services" element={<ClientServiceRequests />} />
       <Route path="reports" element={<ClientReports />} />
+    </Route>
   </Route>
 </Route>
 

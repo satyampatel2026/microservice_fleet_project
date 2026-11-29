@@ -39,7 +39,12 @@ const loginClient = async (req, res) => {
     }
 
     const account = accounts[0];
-
+     if (!account.password_hash) {
+  return res.status(401).json({
+    success: false,
+    message: "This account uses Google sign-in. Continue with Google.",
+  });
+}
     // 2. Password check karo
     const passwordMatches = await bcrypt.compare(
       password,

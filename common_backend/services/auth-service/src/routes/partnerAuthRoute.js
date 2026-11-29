@@ -10,18 +10,17 @@ const createLoginRateLimiter = require("../middlewares/loginRateLimiter");
 const partnerLoginLimiter = createLoginRateLimiter();
 
 const authMiddleware = require("../middlewares/authMiddleware");
-const verifyCaptcha = require("../middlewares/verifyCaptcha");
 
 // ================= PARTNER AUTH =================
 
 // Register
-partnerAuthRouter.post("/api/partner/register",verifyCaptcha,registerPartnerV2);
+partnerAuthRouter.post("/api/partner/register",registerPartnerV2);
 
 // Login
-partnerAuthRouter.post( "/api/partner/login",partnerLoginLimiter,verifyCaptcha,loginPartnerV2);
+partnerAuthRouter.post( "/api/partner/login",partnerLoginLimiter,loginPartnerV2);
 
 // Forgot Password
-partnerAuthRouter.post("/api/partner/forgot-password",verifyCaptcha,forgotPasswordV2);
+partnerAuthRouter.post("/api/partner/forgot-password",forgotPasswordV2);
 
 // Verify OTP
 partnerAuthRouter.post("/api/partner/verify-otp",verifyOtpV2);

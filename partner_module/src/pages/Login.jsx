@@ -1,7 +1,6 @@
 
 import React, { useState,useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import TurnstileCaptcha from "../components/TurnstileCaptcha";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import Swal from "sweetalert2";
@@ -43,8 +42,6 @@ const Toast = Swal.mixin({
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState("");
-const captchaRef = useRef(null);
   const navigate = useNavigate();
 
   const formik = useFormik({
@@ -64,14 +61,6 @@ const captchaRef = useRef(null);
     }),
 
     onSubmit: async (values) => {
-  if (!captchaToken) {
-    Toast.fire({
-      icon: "warning",
-      title: "CAPTCHA verification required",
-      text: "Please complete the security verification.",
-    });
-    return;
-  }
 
   try {
     setLoading(true);
@@ -79,7 +68,6 @@ const captchaRef = useRef(null);
     const data = await loginPartner({
       email: values.email.trim(),
       password: values.password,
-      captchaToken,
     });
 
     await Toast.fire({
@@ -102,9 +90,6 @@ const captchaRef = useRef(null);
         error.message || "Invalid email or password",
       timer: 3000,
     });
-
-    setCaptchaToken("");
-    captchaRef.current?.reset();
   } finally {
     setLoading(false);
   }
@@ -512,16 +497,6 @@ const captchaRef = useRef(null);
                     </Link>
                   </div>
 
-                  {/* CAPTCHA VERIFICATION */}
-<div className="mb-3 flex flex-col items-center gap-1.5">
-  <TurnstileCaptcha
-  ref={captchaRef}
-    onVerify={setCaptchaToken}
-  />
-  <p className="text-center text-[10px] text-slate-400">
-    Security verification helps protect your account.
-  </p>
-</div>
                   {/* Login Button */}
                   <button
                     type="submit"

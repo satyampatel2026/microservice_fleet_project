@@ -7,41 +7,35 @@ const createClient = async (req, res) => {
     email,
     mobile,
     termsAccepted,
-    termsVersion,registrationToken,
+    termsVersion,registrationToken,authProvider,
   } = req.body || {};
 
+  const googleSignup = authProvider === "google";
+const clientMobile =mobile === undefined || mobile === "" ? null : mobile;
+
   // Profile details validate karo
-  if (
-    typeof name !== "string" ||
-    name.trim().length < 3 ||
-    name.trim().length > 100
-  ) {
+  if (typeof name !== "string" ||name.trim().length < 3 ||name.trim().length > 100) {
     return res.status(400).json({
       success: false,
       message: "Name must contain 3 to 100 characters",
     });
   }
 
-  if (
-    typeof email !== "string" ||
-    email.trim().length > 100 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-  ) {
+  if (typeof email !== "string" ||email.trim().length > 100 ||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     return res.status(400).json({
       success: false,
       message: "Valid email is required",
     });
   }
 
-  if (
-    typeof mobile !== "string" ||
-    !/^[6-9][0-9]{9}$/.test(mobile)
-  ) {
-    return res.status(400).json({
-      success: false,
-      message: "Valid 10-digit mobile number is required",
-    });
-  }
+  const validMobile =typeof clientMobile === "string" &&/^[6-9][0-9]{9}$/.test(clientMobile);
+
+if (!validMobile && !(googleSignup && clientMobile === null)) {
+  return res.status(400).json({
+    success: false,
+    message: "Valid 10-digit mobile number is required",
+  });
+}
 
   // Backend mein final terms available honi chahiye
   if (!clientTerms.content.trim()) {
@@ -90,7 +84,7 @@ if (existing.length > 0) {
   // Same token ke saath alag details accept nahi karni
   if (
     client.email !== email.trim().toLowerCase() ||
-    client.mobile !== mobile ||
+    client.mobile !== clientMobile ||
     client.name !== name.trim() ||
     client.terms_version !== termsVersion
   ) {
@@ -122,7 +116,7 @@ if (existing.length > 0) {
       [
         name.trim(),
         email.trim().toLowerCase(),
-        mobile,
+        clientMobile,
         clientTerms.version,
         clientTerms.content,registrationToken,
       ]

@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "dev": "concurrently -n gateway,auth,admin,partner,client,payment,tracking,admin-ui,partner-ui,client-ui \"npm --prefix common_backend/services/api-gateway run dev\" \"npm --prefix common_backend/services/auth-service run dev\" \"npm --prefix common_backend/services/admin-service run dev\" \"npm --prefix common_backend/services/partner-service run dev\" \"npm --prefix common_backend/services/client-service run dev\" \"npm --prefix common_backend/services/payment-service run dev\" \"npm --prefix common_backend/services/tracking-service run dev\" \"npm --prefix admin_module run dev -- --port 5173 --strictPort\" \"npm --prefix partner_module run dev -- --port 5174 --strictPort\" \"npm --prefix client_module run dev\""
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/satyampatel2026/microservice_fleet_project.git"
@@ -22,5 +23,8 @@
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
     "mongoose": "^9.11.4"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
   }
 }

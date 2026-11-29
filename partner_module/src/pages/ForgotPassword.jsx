@@ -1,5 +1,4 @@
 import { useState,useRef } from "react";
-import TurnstileCaptcha from "../components/TurnstileCaptcha";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -61,8 +60,6 @@ const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [captchaToken, setCaptchaToken] = useState("");
-const captchaRef = useRef(null);
 
   const clearMessages = () => {
     setMessage("");
@@ -77,15 +74,10 @@ const captchaRef = useRef(null);
     return;
   }
 
-  if (!captchaToken) {
-    setError("Please complete CAPTCHA verification");
-    return;
-  }
-
   try {
     setLoading(true);
 
-    await sendForgotPasswordOtp(email.trim(), captchaToken);
+    await sendForgotPasswordOtp(email.trim());
 
     setMessage("OTP sent to your email");
     setStep(2);
@@ -94,8 +86,7 @@ const captchaRef = useRef(null);
     setError(err.message || "Failed to send OTP");
   } finally {
     setLoading(false);
-    setCaptchaToken("");
-    captchaRef.current?.reset();
+
   }
 };
   const handleVerifyOtp = async (e) => {
@@ -397,19 +388,9 @@ const captchaRef = useRef(null);
     />
   </div>
 </div>
-          {/* CAPTCHA VERIFICATION */}
-<div className="flex flex-col items-center gap-1.5 rounded-lg border border-teal-100 bg-[#F8FBFA] px-2 py-2">
-  <TurnstileCaptcha
-    ref={captchaRef}
-    onVerify={setCaptchaToken}
-  />
-  <p className="text-center text-[11px] text-slate-500">
-    Complete security verification to receive your OTP.
-  </p>
-</div>
                 <button
                   type="submit"
-                  disabled={loading || !captchaToken}
+                  disabled={loading}
                   className={primaryButtonClass}
                 >
                   {loading ? (

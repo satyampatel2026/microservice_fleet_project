@@ -1,6 +1,5 @@
 import { showToast, validateField, focusFirstError } from "../utils/authFeedback";
 import { useState, useRef } from "react";
-import TurnstileCaptcha from "../components/TurnstileCaptcha"; 
 import { forgotClientPassword, verifyClientOtp, resetClientPassword } from "../services/clientService";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
@@ -15,10 +14,7 @@ export default function ForgotPassword() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [captchaKey, setCaptchaKey] = useState(0);
   const lock = useRef(false);
-  const [captchaToken, setCaptchaToken] = useState("");
-const captchaRef = useRef(null);
 const [error, setError] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState({});
@@ -54,13 +50,12 @@ const [error, setError] = useState("");
     }
     setFieldErrors(errors);
     if (focusFirstError(errors)) return;
-    if (step === "email" && !captchaToken) { setError("Please complete CAPTCHA verification."); return; }
     lock.current = true;
     setBusy(true);
     setError("");
     try {
       if (step === "email") {
-        const result = await forgotClientPassword({ email: email.trim().toLowerCase(), captchaToken });
+        const result = await forgotClientPassword({ email: email.trim().toLowerCase() });
         setFieldErrors({});
         showToast("success", "Request received. Check your email if an active account exists.");
         setMessage(result.message);
@@ -88,7 +83,6 @@ const [error, setError] = useState("");
     } finally {
       lock.current = false;
       setBusy(false);
-      if (step === "email") { setCaptchaToken(""); setCaptchaKey((value) => value + 1); }
     }
   };
 
@@ -96,7 +90,6 @@ const [error, setError] = useState("");
     setFieldErrors({});
     setStep("email"); setOtp(""); setResetToken("");
     setNewPassword(""); setConfirmPassword(""); setError(""); setMessage("");
-    setCaptchaToken(""); setCaptchaKey((value) => value + 1);
   };
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#090b12] px-5 py-16 text-white">
@@ -145,7 +138,7 @@ const [error, setError] = useState("");
                 {step === "email" && <>
                   <div><label htmlFor="email" className="mb-2 block text-sm text-gray-300">Email address</label><input id="email" type="email" required maxLength={100} autoComplete="email" value={email} onChange={(event) => changeField("email", event.target.value)} placeholder="Enter registered email" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-violet-400"  onBlur={() => checkField("email")} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "email-error" : undefined} disabled={busy} />
               {fieldErrors.email && <p id="email-error" role="alert" className="mt-1.5 text-xs leading-5 text-rose-300">{fieldErrors.email}</p>}</div>
-                  <div className="flex justify-center rounded-xl border border-white/10 p-4"><TurnstileCaptcha key={captchaKey} ref={captchaRef} onVerify={(token) => { setCaptchaToken(token); }} /></div>
+                  
                 </>}
                 {step === "otp" && <div><label htmlFor="otp" className="mb-2 block text-sm text-gray-300">6-digit OTP</label><input id="otp" type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}" maxLength={6} value={otp} onChange={(event) => changeField("otp", event.target.value)} className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm tracking-widest outline-none focus:border-violet-400"  onBlur={() => checkField("otp")} aria-invalid={!!fieldErrors.otp} aria-describedby={fieldErrors.otp ? "otp-error" : undefined} disabled={busy} />
               {fieldErrors.otp && <p id="otp-error" role="alert" className="mt-1.5 text-xs leading-5 text-rose-300">{fieldErrors.otp}</p>}</div>}

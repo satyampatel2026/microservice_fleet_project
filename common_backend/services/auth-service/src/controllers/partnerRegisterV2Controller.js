@@ -1,4 +1,5 @@
 const authDb = require("../model/authDb");
+const { sendEmail } = require("../services/emailService");
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 const axios = require("axios");
@@ -172,6 +173,17 @@ const registerPartnerV2 = async (req, res) => {
   // Notification fail hone se registration fail nahi hogi.
   console.error("Partner welcome notification:", notificationError.message);
 }
+await sendEmail({
+  to: normalizedEmail,
+  subject: "Welcome to the FleetRova Partner Network",
+ text: [
+  "Hello,",
+  "Thank you for registering as a FleetRova service partner. Your partner account has been created.",
+  "Sign in to the partner portal to review your profile and complete any pending onboarding steps.",
+].join("\n\n"),
+}).catch((error) => {
+  console.error("Partner welcome email:", error.message);
+});
     // Existing frontend response same rakha hai
     return res.status(201).json({
       success: true,
