@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 let googleInitialized = false;
 let googleCredentialHandler = null;
@@ -10,6 +10,8 @@ export default function GoogleButton({
 }) {
   const buttonRef = useRef(null);
   const callbackRef = useRef(onCredential);
+  const renderedWidthRef = useRef(0);
+  const [isRendered, setIsRendered] = useState(false);
 
   useEffect(() => {
     callbackRef.current = onCredential;
@@ -23,7 +25,7 @@ export default function GoogleButton({
 
     let active = true;
     let resizeObserver;
-    let renderedWidth = 0;
+    renderedWidthRef.current = 0;
 
     // Google ki callback ko hamesha latest component callback tak pahunchao.
     googleCredentialHandler = (credential) => {
@@ -33,12 +35,10 @@ export default function GoogleButton({
     function renderButton() {
       if (!active || !window.google?.accounts?.id) return;
 
-      const width = Math.min(
-        400,
-        Math.floor(container.getBoundingClientRect().width)
-      );
+      const measuredWidth = Math.floor(container.getBoundingClientRect().width);
+      const width = Math.min(382, measuredWidth);
 
-      if (width < 200 || width === renderedWidth) return;
+      if (width < 200 || width === renderedWidthRef.current) return;
 
       // Google ko page load par sirf ek baar initialize karo.
       if (!googleInitialized) {
@@ -66,7 +66,10 @@ export default function GoogleButton({
         width,
       });
 
-      renderedWidth = width;
+      renderedWidthRef.current = width;
+      if (active) {
+        setIsRendered(true);
+      }
     }
 
     const script = document.querySelector(
@@ -88,17 +91,32 @@ export default function GoogleButton({
       active = false;
       resizeObserver?.disconnect();
       script?.removeEventListener("load", renderButton);
+      renderedWidthRef.current = 0;
+      setIsRendered(false);
       container.replaceChildren();
     };
   }, [text]);
 
   return (
     <div
-      className={`mx-auto w-full max-w-[400px] overflow-hidden ${
+      className={`relative mx-auto flex h-[40px] min-h-[40px] w-full max-w-[382px] items-center justify-center overflow-hidden rounded-xl bg-white ${
         disabled ? "pointer-events-none opacity-50" : ""
       }`}
     >
-      <div ref={buttonRef} className="w-full" />
+      {!isRendered && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex h-[40px] w-full items-center justify-center gap-2.5 bg-white px-3"
+        >
+          <span className="h-4 w-4 shrink-0 rounded-full bg-gray-200" />
+          <span className="h-3 w-28 rounded bg-gray-200" />
+        </div>
+      )}
+
+      <div
+        ref={buttonRef}
+        className="flex h-[40px] min-h-[40px] w-full items-center justify-center [&>div]:mx-auto [&>div]:flex [&>div]:h-[40px] [&>div]:items-center [&>div]:justify-center"
+      />
     </div>
   );
 }

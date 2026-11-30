@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Eye, EyeOff, UserRound } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Mail,
+  Phone,
+  User,
+  UserRound,
+  X,
+} from "lucide-react";
 import AuthTabs from "../components/auth/AuthTabs";
 
 import {
@@ -179,7 +189,7 @@ export default function Register() {
   }
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden bg-[#090b12] px-4 py-6 text-white sm:px-6 lg:py-5">
+    <main className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-x-hidden bg-[#090B12] px-4 py-3 text-white sm:px-6 lg:py-3.5">
       <style>{`
         input[aria-invalid="true"] { border-color: #fb7185; }
         input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(251,113,133,.12); }
@@ -188,157 +198,209 @@ export default function Register() {
         @media (prefers-reduced-motion: reduce) { .client-auth-toast { animation: none !important; } }
       `}</style>
 
-      <div className="pointer-events-none absolute left-1/2 top-1/4 h-[380px] w-[380px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" />
+      {/* Subtle Ambient Background Effects */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/4 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8B5CF6]/20 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-6 right-1/4 h-64 w-64 rounded-full bg-indigo-500/10 blur-[100px]" />
 
-      <div className="relative flex w-full max-w-xl flex-col items-center">
+      <div className="relative z-10 flex w-full max-w-[540px] flex-col items-center">
+        {/* 1. FleetRova logo at the top */}
         <Link
           to="/"
-          className="mb-3 flex items-center justify-center !no-underline"
+          className="mb-2.5 flex items-center justify-center transition-opacity hover:opacity-90 !no-underline"
         >
           <img
             src="/fleetrova-logo.png"
             alt="FLEETROVA"
-            className="h-10 w-auto max-w-[200px] object-contain sm:h-11"
+            className="h-8 w-auto max-w-[185px] object-contain"
           />
         </Link>
 
-        <div className="w-full rounded-2xl border border-white/10 bg-[#111521]/95 p-5 shadow-2xl backdrop-blur-sm sm:p-6">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
-              <UserRound size={20} />
-            </div>
-            <div>
-              <AuthTabs />
-              <h1 className="text-xl font-semibold leading-tight sm:text-2xl">
-                Create your account
-              </h1>
-              <p className="mt-0.5 text-xs text-gray-400 sm:text-sm">
-                Join FleetRova and manage your fleet service needs.
-              </p>
-            </div>
-          </div>
+        {/* Registration Card */}
+        <section className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111521]/95 p-4 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:px-6 sm:py-4.5">
+          {/* Top Subtle Accent Line */}
+          <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#8B5CF6]/60 to-transparent" />
 
-          <div className="mb-3.5">
-            <GoogleButton
-              text="signup_with"
-              onCredential={handleGoogleSignup}
-              disabled={busy}
-            />
-
-            {termsError && (
-              <p role="alert" className="mt-1.5 text-center text-xs text-red-300">
-                {termsError}
-              </p>
-            )}
-
-            {googleError && (
-              <p
-                role="alert"
-                className="mt-2 rounded-lg border border-red-400/20 bg-red-500/10 px-3 py-2 text-xs text-red-300"
-              >
-                {googleError}
-              </p>
-            )}
-          </div>
-
-          <div className="my-3.5 flex items-center gap-3 text-[11px] uppercase tracking-wider text-gray-500">
-            <span className="h-px flex-1 bg-white/10" />
-            <span>or sign up with email</span>
-            <span className="h-px flex-1 bg-white/10" />
-          </div>
-
-          <form noValidate onSubmit={handleSubmit} className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {/* 2. Create your account heading and subtitle */}
+          <div className="mb-3.5 flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-left">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#8B5CF6]/25 bg-gradient-to-b from-[#8B5CF6]/20 to-[#8B5CF6]/5 text-violet-300">
+                <UserRound size={17} />
+              </div>
               <div>
-                <label htmlFor="name" className="mb-1 block text-xs font-medium text-gray-300">
+                <h1 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
+                  Create your account
+                </h1>
+                <p className="text-xs text-gray-400">
+                  Join FleetRova and manage your fleet service needs.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-2 sm:mt-0 sm:shrink-0">
+              <AuthTabs />
+            </div>
+          </div>
+
+          <form noValidate onSubmit={handleSubmit} className="space-y-2.5">
+            {/* 3. Full Name and Email Address in a two-column grid on desktop */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="name"
+                  className="mb-1 block text-xs font-medium text-gray-300"
+                >
                   Full Name
                 </label>
-                <input
-                  maxLength={100}
-                  id="name"
-                  type="text"
-                  name="name"
-                  required
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  onBlur={() => checkField("name")}
-                  placeholder="Enter your full name"
-                  className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 text-sm outline-none transition placeholder:text-gray-600 focus:border-violet-400"
-                  aria-invalid={Boolean(fieldErrors.name)}
-                  aria-describedby={fieldErrors.name ? "name-error" : undefined}
-                  disabled={busy}
-                />
+                <div className="relative">
+                  <User
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                  />
+                  <input
+                    maxLength={100}
+                    id="name"
+                    type="text"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    onBlur={() => checkField("name")}
+                    placeholder="Enter your full name"
+                    className={`h-[42px] w-full rounded-xl border bg-white/[0.03] pl-9 pr-3 text-sm text-white outline-none transition placeholder:text-gray-600 focus:bg-white/[0.05] focus:ring-2 disabled:opacity-60 ${
+                      fieldErrors.name
+                        ? "border-rose-500/50 focus:border-rose-400 focus:ring-rose-500/20"
+                        : "border-white/10 hover:border-white/20 focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                    }`}
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-describedby={
+                      fieldErrors.name ? "name-error" : undefined
+                    }
+                    disabled={busy}
+                  />
+                </div>
                 {fieldErrors.name && (
-                  <p id="name-error" role="alert" className="mt-1 text-xs text-rose-300">
+                  <p
+                    id="name-error"
+                    role="alert"
+                    className="mt-1 text-[11px] text-rose-300"
+                  >
                     {fieldErrors.name}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-1 block text-xs font-medium text-gray-300">
+                <label
+                  htmlFor="email"
+                  className="mb-1 block text-xs font-medium text-gray-300"
+                >
                   Email Address
                 </label>
-                <input
-                  maxLength={100}
-                  id="email"
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  onBlur={() => checkField("email")}
-                  placeholder="Enter your email"
-                  className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 text-sm outline-none transition placeholder:text-gray-600 focus:border-violet-400"
-                  aria-invalid={Boolean(fieldErrors.email)}
-                  aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                  disabled={busy}
-                />
+                <div className="relative">
+                  <Mail
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                  />
+                  <input
+                    maxLength={100}
+                    id="email"
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    onBlur={() => checkField("email")}
+                    placeholder="Enter your email"
+                    className={`h-[42px] w-full rounded-xl border bg-white/[0.03] pl-9 pr-3 text-sm text-white outline-none transition placeholder:text-gray-600 focus:bg-white/[0.05] focus:ring-2 disabled:opacity-60 ${
+                      fieldErrors.email
+                        ? "border-rose-500/50 focus:border-rose-400 focus:ring-rose-500/20"
+                        : "border-white/10 hover:border-white/20 focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                    }`}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={
+                      fieldErrors.email ? "email-error" : undefined
+                    }
+                    disabled={busy}
+                  />
+                </div>
                 {fieldErrors.email && (
-                  <p id="email-error" role="alert" className="mt-1 text-xs text-rose-300">
+                  <p
+                    id="email-error"
+                    role="alert"
+                    className="mt-1 text-[11px] text-rose-300"
+                  >
                     {fieldErrors.email}
                   </p>
                 )}
               </div>
             </div>
 
+            {/* 4. Mobile Number in full width */}
             <div>
-              <label htmlFor="mobile" className="mb-1 block text-xs font-medium text-gray-300">
+              <label
+                htmlFor="mobile"
+                className="mb-1 block text-xs font-medium text-gray-300"
+              >
                 Mobile Number
               </label>
-              <input
-                id="mobile"
-                type="tel"
-                name="mobile"
-                required
-                autoComplete="tel"
-                inputMode="numeric"
-                maxLength={10}
-                pattern="[6-9][0-9]{9}"
-                value={form.mobile}
-                onChange={handleChange}
-                onBlur={() => checkField("mobile")}
-                placeholder="Enter 10-digit mobile number"
-                className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 text-sm outline-none transition placeholder:text-gray-600 focus:border-violet-400"
-                aria-invalid={Boolean(fieldErrors.mobile)}
-                aria-describedby={fieldErrors.mobile ? "mobile-error" : undefined}
-                disabled={busy}
-              />
+              <div className="relative">
+                <Phone
+                  size={15}
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                />
+                <input
+                  id="mobile"
+                  type="tel"
+                  name="mobile"
+                  required
+                  autoComplete="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  pattern="[6-9][0-9]{9}"
+                  value={form.mobile}
+                  onChange={handleChange}
+                  onBlur={() => checkField("mobile")}
+                  placeholder="Enter 10-digit mobile number"
+                  className={`h-[42px] w-full rounded-xl border bg-white/[0.03] pl-9 pr-3 text-sm text-white outline-none transition placeholder:text-gray-600 focus:bg-white/[0.05] focus:ring-2 disabled:opacity-60 ${
+                    fieldErrors.mobile
+                      ? "border-rose-500/50 focus:border-rose-400 focus:ring-rose-500/20"
+                      : "border-white/10 hover:border-white/20 focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                  }`}
+                  aria-invalid={Boolean(fieldErrors.mobile)}
+                  aria-describedby={
+                    fieldErrors.mobile ? "mobile-error" : undefined
+                  }
+                  disabled={busy}
+                />
+              </div>
               {fieldErrors.mobile && (
-                <p id="mobile-error" role="alert" className="mt-1 text-xs text-rose-300">
+                <p
+                  id="mobile-error"
+                  role="alert"
+                  className="mt-1 text-[11px] text-rose-300"
+                >
                   {fieldErrors.mobile}
                 </p>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* 5. Password and Confirm Password in a two-column grid on desktop */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div>
-                <label htmlFor="password" className="mb-1 block text-xs font-medium text-gray-300">
+                <label
+                  htmlFor="password"
+                  className="mb-1 block text-xs font-medium text-gray-300"
+                >
                   Password
                 </label>
                 <div className="relative">
+                  <KeyRound
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                  />
                   <input
                     id="password"
                     type={showPassword ? "text" : "password"}
@@ -350,22 +412,32 @@ export default function Register() {
                     onChange={handleChange}
                     onBlur={() => checkField("password")}
                     placeholder="Create a password"
-                    className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 pr-10 text-sm outline-none transition placeholder:text-gray-600 focus:border-violet-400"
+                    className={`h-[42px] w-full rounded-xl border bg-white/[0.03] pl-9 pr-10 text-sm text-white outline-none transition placeholder:text-gray-600 focus:bg-white/[0.05] focus:ring-2 disabled:opacity-60 ${
+                      fieldErrors.password
+                        ? "border-rose-500/50 focus:border-rose-400 focus:ring-rose-500/20"
+                        : "border-white/10 hover:border-white/20 focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                    }`}
                     aria-invalid={Boolean(fieldErrors.password)}
-                    aria-describedby={fieldErrors.password ? "password-error" : undefined}
+                    aria-describedby={
+                      fieldErrors.password ? "password-error" : undefined
+                    }
                     disabled={busy}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 transition hover:bg-white/5 hover:text-white"
                   >
-                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
                 </div>
                 {fieldErrors.password && (
-                  <p id="password-error" role="alert" className="mt-1 text-xs text-rose-300">
+                  <p
+                    id="password-error"
+                    role="alert"
+                    className="mt-1 text-[11px] text-rose-300"
+                  >
                     {fieldErrors.password}
                   </p>
                 )}
@@ -379,6 +451,10 @@ export default function Register() {
                   Confirm Password
                 </label>
                 <div className="relative">
+                  <KeyRound
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                  />
                   <input
                     id="confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
@@ -389,7 +465,11 @@ export default function Register() {
                     onChange={handleChange}
                     onBlur={() => checkField("confirmPassword")}
                     placeholder="Confirm password"
-                    className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 pr-10 text-sm outline-none transition placeholder:text-gray-600 focus:border-violet-400"
+                    className={`h-[42px] w-full rounded-xl border bg-white/[0.03] pl-9 pr-10 text-sm text-white outline-none transition placeholder:text-gray-600 focus:bg-white/[0.05] focus:ring-2 disabled:opacity-60 ${
+                      fieldErrors.confirmPassword
+                        ? "border-rose-500/50 focus:border-rose-400 focus:ring-rose-500/20"
+                        : "border-white/10 hover:border-white/20 focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                    }`}
                     aria-invalid={Boolean(fieldErrors.confirmPassword)}
                     aria-describedby={
                       fieldErrors.confirmPassword
@@ -406,16 +486,20 @@ export default function Register() {
                         ? "Hide confirm password"
                         : "Show confirm password"
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 transition hover:bg-white/5 hover:text-white"
                   >
-                    {showConfirmPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    {showConfirmPassword ? (
+                      <EyeOff size={15} />
+                    ) : (
+                      <Eye size={15} />
+                    )}
                   </button>
                 </div>
                 {fieldErrors.confirmPassword && (
                   <p
                     id="confirmPassword-error"
                     role="alert"
-                    className="mt-1 text-xs text-rose-300"
+                    className="mt-1 text-[11px] text-rose-300"
                   >
                     {fieldErrors.confirmPassword}
                   </p>
@@ -423,12 +507,15 @@ export default function Register() {
               </div>
             </div>
 
+            {/* 6. Compact password guidance text */}
             <p className="text-[11px] leading-4 text-gray-400">
-              Use at least 8 characters. Avoid reusing a password from another account.
+              Use at least 8 characters. Avoid reusing a password from another
+              account.
             </p>
 
-            <div className="space-y-1.5 pt-0.5 text-xs sm:text-sm">
-              <div className="flex items-start gap-2.5">
+            {/* 7. Terms & Conditions acceptance checkbox */}
+            <div className="space-y-1 text-xs">
+              <div className="flex items-start gap-2">
                 <input
                   id="termsAccepted"
                   type="checkbox"
@@ -449,9 +536,9 @@ export default function Register() {
                       ? "termsAccepted-error"
                       : undefined
                   }
-                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-violet-500"
+                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[#8B5CF6]"
                 />
-                <label htmlFor="termsAccepted" className="text-gray-300">
+                <label htmlFor="termsAccepted" className="leading-4 text-gray-300">
                   I agree to the{" "}
                   <button
                     type="button"
@@ -461,7 +548,7 @@ export default function Register() {
                       event.stopPropagation();
                       termsRef.current?.showModal();
                     }}
-                    className="inline font-medium text-violet-400 hover:text-indigo-300 hover:underline focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline font-medium text-violet-300 underline decoration-violet-400/40 underline-offset-2 transition hover:text-violet-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Terms &amp; Conditions
                   </button>
@@ -470,13 +557,17 @@ export default function Register() {
               </div>
 
               {fieldErrors.termsAccepted && (
-                <p id="termsAccepted-error" role="alert" className="text-xs text-rose-300">
+                <p
+                  id="termsAccepted-error"
+                  role="alert"
+                  className="text-[11px] text-rose-300"
+                >
                   {fieldErrors.termsAccepted}
                 </p>
               )}
 
               {termsError && (
-                <p role="alert" className="text-xs text-red-300">
+                <p role="alert" className="text-[11px] text-rose-300">
                   {termsError} Refresh this page to retry.
                 </p>
               )}
@@ -485,10 +576,10 @@ export default function Register() {
             {success && (
               <p
                 role="status"
-                className="rounded-xl bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300 sm:text-sm"
+                className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2 text-xs text-emerald-300"
               >
                 {success}{" "}
-                <Link to="/login" className="underline">
+                <Link to="/login" className="font-semibold underline">
                   Sign in
                 </Link>
               </p>
@@ -497,58 +588,104 @@ export default function Register() {
             {error && (
               <p
                 role="alert"
-                className="rounded-xl border border-red-400/20 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300 sm:text-sm"
+                className="rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-200"
               >
                 {error}
               </p>
             )}
 
+            {/* 8. Primary violet Create Account button */}
             <button
               type="submit"
               disabled={busy || !terms || Boolean(success)}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-500 px-5 text-sm font-semibold transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="group flex h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-indigo-600 px-5 text-sm font-semibold text-white shadow-lg shadow-[#8B5CF6]/25 transition hover:from-[#7C3AED] hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {busy ? "Creating account..." : "Create Account"}
-              <ArrowRight size={17} />
+              <span>{busy ? "Creating account..." : "Create Account"}</span>
+              {!busy && (
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              )}
             </button>
           </form>
 
-          <p className="mt-4 text-center text-xs text-gray-400 sm:text-sm">
+          {/* 9. Subtle OR divider */}
+          <div className="my-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-gray-500">
+            <span className="h-px flex-1 bg-white/10" />
+            <span>or</span>
+            <span className="h-px flex-1 bg-white/10" />
+          </div>
+
+          {/* 10. Continue with Google button (Matching width & fixed dimensions) */}
+          <div className="mx-auto flex h-[40px] min-h-[40px] w-full max-w-[382px] items-center justify-center">
+            <GoogleButton
+              text="signup_with"
+              onCredential={handleGoogleSignup}
+              disabled={busy}
+            />
+          </div>
+
+          {googleError && (
+            <p
+              role="alert"
+              className="mt-2 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+            >
+              {googleError}
+            </p>
+          )}
+
+          {/* 11. Already have an account? Sign In link */}
+          <p className="mt-3 border-t border-white/10 pt-3 text-center text-xs text-gray-400 sm:text-sm">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="font-semibold text-violet-400 hover:text-violet-300"
+              className="font-semibold text-violet-400 transition hover:text-violet-300"
             >
               Sign In
             </Link>
           </p>
-        </div>
+        </section>
 
-        <p className="mt-3 text-center text-[11px] text-gray-500">
-          c {new Date().getFullYear()} FleetRova. All rights reserved.
+        {/* 12. Copyright text */}
+        <p className="mt-2 text-center text-[11px] text-gray-500">
+          &copy; {new Date().getFullYear()} FleetRova. All rights reserved.
         </p>
       </div>
 
+      {/* Terms & Conditions Modal */}
       <dialog
         ref={termsRef}
         aria-labelledby="terms-title"
-        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-white/10 bg-[#111521] p-6 text-white backdrop:bg-black/70"
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-white/10 bg-[#111521] p-0 text-white shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
       >
-        <div className="flex items-center justify-between gap-4">
-          <h2 id="terms-title" className="text-lg font-semibold">
-            Terms &amp; Conditions - {terms?.version}
+        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+          <h2
+            id="terms-title"
+            className="text-base font-semibold text-white sm:text-lg"
+          >
+            Terms &amp; Conditions{" "}
+            {terms?.version && (
+              <span className="ml-1.5 rounded-md bg-[#8B5CF6]/15 px-2 py-0.5 text-xs font-medium text-violet-300">
+                v{terms.version}
+              </span>
+            )}
           </h2>
           <button
             type="button"
             onClick={() => termsRef.current?.close()}
-            className="rounded-lg border border-white/20 px-3 py-1 text-sm"
+            aria-label="Close terms modal"
+            className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white"
           >
+            <X size={14} />
             Close
           </button>
         </div>
-        <p className="mt-4 max-h-[60vh] overflow-y-auto whitespace-pre-wrap break-words text-sm leading-7 text-gray-300">
-          {terms?.content}
-        </p>
+        <div className="max-h-[60vh] overflow-y-auto px-6 py-5">
+          <p className="whitespace-pre-wrap break-words text-sm leading-7 text-gray-300">
+            {terms?.content}
+          </p>
+        </div>
       </dialog>
     </main>
   );

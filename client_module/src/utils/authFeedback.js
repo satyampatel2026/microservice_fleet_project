@@ -13,7 +13,6 @@ export function showToast(icon, message) {
     showCloseButton: true,
     timer: icon === "error" ? 5500 : 3500,
     timerProgressBar: true,
-    returnFocus: false,
     customClass: { popup: "client-auth-toast" },
     didOpen: (element) => {
       element.addEventListener("mouseenter", Swal.stopTimer);
