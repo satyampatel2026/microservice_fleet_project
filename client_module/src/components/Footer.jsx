@@ -12,7 +12,7 @@ export default function Footer() {
           <BrandLogo to="/" size="lg" />
 
           <p className="mt-5 max-w-sm text-sm leading-7 text-gray-400">
-            FLEETROVA connects fleet owners with reliable vehicle
+            WESTMOTIVE connects fleet owners with reliable vehicle
             services and trusted service partners.
           </p>
 
@@ -61,7 +61,7 @@ export default function Footer() {
           </h3>
 
           <p className="text-sm leading-7 text-gray-400">
-            Have questions about FLEETROVA? We'd love to hear from you.
+            Have questions about WESTMOTIVE? We'd love to hear from you.
           </p>
 
           <div className="mt-6 flex items-center gap-3 text-sm text-gray-400">
@@ -85,7 +85,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-14 flex max-w-7xl flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-500 sm:flex-row">
         <p>
-          © {new Date().getFullYear()} FLEETROVA. All rights reserved.
+          © {new Date().getFullYear()} WESTMOTIVE. All rights reserved.
         </p>
 
         <p>Move. Maintain. Manage.</p>

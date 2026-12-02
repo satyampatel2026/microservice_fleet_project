@@ -32,7 +32,7 @@ export async function payForQuote(quoteId) {
       order_id: checkout.razorpayOrderId,
       amount: order.amountPaise,
       currency: order.currency,
-      name: "FleetRova",
+      name: "WESTMOTIVE",
       description: "Vehicle service payment",
       handler: resolve,
       modal: { ondismiss: () => resolve(null) },

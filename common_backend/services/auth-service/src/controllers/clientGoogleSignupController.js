@@ -98,7 +98,7 @@ async function signupWithGoogle(req, res) {
     if (linkedAccounts.length > 0) {
       return res.status(409).json({
         success: false,
-        message: "This Google account already has a FleetRova account. Please sign in.",
+        message: "This Google account already has a WESTMOTIVE account. Please sign in.",
       });
     }
 

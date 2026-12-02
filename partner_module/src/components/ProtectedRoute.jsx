@@ -125,7 +125,7 @@ const ProtectedRoute = () => {
           </div>
 
           <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-teal-300/80">
-            FLEETROVA PARTNER PORTAL
+            WESTMOTIVE PARTNER PORTAL
           </p>
         </div>
       </div>

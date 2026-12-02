@@ -89,7 +89,7 @@ const updateMyProfile = async (req, res) => {
 
     // Photo optional hai. Na bhejne par existing photo rahegi.
     if (req.file) {
-      uploadedPhoto = await uploadFile(req.file.buffer, `fleetrova/clients/${req.clientId}/profile`);
+      uploadedPhoto = await uploadFile(req.file.buffer, `westmotive/clients/${req.clientId}/profile`);
       photoUrl = uploadedPhoto.secure_url;
       photoId = uploadedPhoto.public_id;
       oldPhotoId = client.photo_public_id;
@@ -150,7 +150,7 @@ const updateMyPhoto = async (req, res) => {
       });
     }
     oldPhotoId = clients[0].photo_public_id;
-    uploaded = await uploadFile(req.file.buffer, `fleetrova/clients/${req.clientId}/profile`);
+    uploaded = await uploadFile(req.file.buffer, `westmotive/clients/${req.clientId}/profile`);
     await connection.query("UPDATE clients SET photo_url = ?, photo_public_id = ? WHERE client_id = ?", [uploaded.secure_url, uploaded.public_id, req.clientId]);
     await connection.commit();
   } catch (error) {

@@ -237,7 +237,7 @@ const Register = () => {
           <div className="relative z-10 flex items-center gap-3">
             <img
               src="/fleetrova-logo.png"
-              alt="FLEETROVA"
+              alt="WESTMOTIVE"
               className="h-14 w-auto max-w-[220px] object-contain"
             />
             <div className="border-l border-white/20 pl-3">
@@ -253,7 +253,7 @@ const Register = () => {
           <div className="register-brand-copy relative z-10 pt-5 pb-0">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-400/20 bg-teal-400/[0.08] px-3 py-2 text-[10px] font-bold tracking-wide text-teal-300">
               <Sparkles size={13} />
-              GROW WITH FLEETROVA
+              GROW WITH WESTMOTIVE
             </div>
 
             <h1 className="max-w-lg text-[clamp(2rem,3vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.045em]">
@@ -264,7 +264,7 @@ const Register = () => {
             </h1>
 
             <p className="register-brand-description mt-3 max-w-md text-sm leading-6 text-slate-400">
-              Join the FLEETROVA partner network and manage your services, team
+              Join the WESTMOTIVE partner network and manage your services, team
               and business operations from one powerful workspace.
             </p>
 
@@ -314,7 +314,7 @@ const Register = () => {
           <div className="flex items-center gap-2.5 px-4 pt-2.5 lg:hidden">
             <img
               src="/fleetrova-icon.png"
-              alt="FLEETROVA"
+              alt="WESTMOTIVE"
               className="h-9 w-9 rounded-xl object-contain"
             />
             <div>
@@ -859,7 +859,7 @@ const Register = () => {
 
               <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
                 <ShieldCheck size={13} className="text-teal-600" />
-                FLEETROVA Partner Registration
+                WESTMOTIVE Partner Registration
               </div>
             </div>
           </div>

@@ -61,10 +61,10 @@ async function downloadPaymentReceipt(req, res) {
     const receipt = new PDFDocument({
       size: "A4",
       margin: 52,
-      info: { Title: "FleetRova Payment Receipt" },
+      info: { Title: "WESTMOTIVE Payment Receipt" },
     });
 
-    const fileName = "FleetRova-Receipt-" + orderId + ".pdf";
+    const fileName = "WESTMOTIVE-Receipt-" + orderId + ".pdf";
     res.type("application/pdf").attachment(fileName);
     res.set("Cache-Control", "private, no-store");
     receipt.on("error", (error) => res.destroy(error));
@@ -74,11 +74,11 @@ async function downloadPaymentReceipt(req, res) {
 const width = receipt.page.width - left * 2;
 const right = left + width;
 
-// FleetRova header
+// WESTMOTIVE header
 receipt.roundedRect(left, 52, width, 120, 12).fill("#102F34");
 
 receipt.fillColor("#A7F3D0").font("Helvetica-Bold").fontSize(12)
-  .text("FLEETROVA", left + 24, 74);
+  .text("WESTMOTIVE", left + 24, 74);
 
 receipt.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(28)
   .text("Payment Receipt", left + 24, 98);

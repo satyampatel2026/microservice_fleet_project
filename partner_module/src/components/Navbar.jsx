@@ -100,7 +100,7 @@ const Navbar = ({ onMenuClick }) => {
       setToast({
         type: "success",
         title: "Logged out successfully",
-        message: "See you again at Fleetrova!",
+        message: "See you again at WESTMOTIVE!",
       });
 
       logoutTimerRef.current = setTimeout(() => {
@@ -212,7 +212,7 @@ const Navbar = ({ onMenuClick }) => {
                   Partner Workspace
                 </p>
                 <p className="mt-0.5 text-[10px] leading-tight text-slate-400">
-                  Fleetrova Management
+                  Westmotive Management
                 </p>
               </div>
             </div>

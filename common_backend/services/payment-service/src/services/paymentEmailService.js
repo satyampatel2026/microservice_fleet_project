@@ -26,10 +26,10 @@ async function sendPaymentEmails({ clientUrl, clientId, partnerId, orderId, amou
   await Promise.all([
     sendProfileEmail(
       `${clientUrl}/internal/clients/${clientId}/profile`,
-      "Your FleetRova payment is confirmed",
+      "Your WESTMOTIVE payment is confirmed",
       [
   "Hello,",
-  "Thank you for your payment. FleetRova has confirmed the transaction.",
+  "Thank you for your payment. WESTMOTIVE has confirmed the transaction.",
   `Amount paid: INR ${amount}\nOrder reference: ${orderId}`,
   "Please keep this order reference for any payment-related queries.",
 ].join("\n\n")
@@ -37,10 +37,10 @@ async function sendPaymentEmails({ clientUrl, clientId, partnerId, orderId, amou
 
     sendProfileEmail(
       `${partnerUrl}/internal/partners/${partnerId}/profile`,
-     "Customer payment confirmed | FleetRova",
+     "Customer payment confirmed | WESTMOTIVE",
       [
   "Hello,",
-  "FleetRova has confirmed the customer's payment for the order below.",
+  "WESTMOTIVE has confirmed the customer's payment for the order below.",
   `Customer payment: INR ${amount}\nOrder reference: ${orderId}`,
   "You can review the associated service request in your partner portal.",
 ].join("\n\n")

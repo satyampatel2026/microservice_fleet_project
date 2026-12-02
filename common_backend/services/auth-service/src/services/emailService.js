@@ -30,26 +30,26 @@ async function sendEmail({ to, subject, text }) {
   const html = `
     <div style="max-width:560px;margin:24px auto;border:1px solid #e2e8f0;font-family:Arial,sans-serif;color:#1e293b">
       <div style="background:#134e4a;color:#ffffff;padding:18px 24px;font-size:20px;font-weight:bold">
-        FleetRova
+        WESTMOTIVE
       </div>
       <div style="padding:24px;font-size:15px;line-height:1.6">
         <h1 style="margin:0 0 16px;font-size:22px;line-height:1.25">
           ${escapeHtml(subject)}
         </h1>
         ${paragraphs}
-        <p style="margin:24px 0 0;color:#475569">Regards,<br>FleetRova Team</p>
+        <p style="margin:24px 0 0;color:#475569">Regards,<br>WESTMOTIVE Team</p>
       </div>
     </div>
   `;
 
   return transporter.sendMail({
     from: {
-      name: "FleetRova",
+      name: "WESTMOTIVE",
       address: process.env.EMAIL_USER,
     },
     to,
     subject,
-    text: `${text}\n\nRegards,\nFleetRova Team`,
+    text: `${text}\n\nRegards,\nWESTMOTIVE Team`,
     html,
   });
 }

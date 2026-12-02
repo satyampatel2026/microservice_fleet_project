@@ -80,3 +80,6 @@ export async function loginWithGoogle(credential) {
 export async function signupWithGoogle(credential) {
   return request("/google/signup", "POST", { credential });
 }
+export async function getGoogleLinkStatus() {
+  return request("/google/status", "GET");
+}

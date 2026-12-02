@@ -6,7 +6,7 @@ const {checkClientAuth,logoutClient} = require("../controllers/clientSessionCont
 const {forgotClientPassword,verifyClientOtp,resetClientPassword} = require("../controllers/clientPasswordController");
 const clientAuthMiddleware = require("../middlewares/clientAuthMiddleware");
 const createLoginRateLimiter = require("../middlewares/loginRateLimiter");
-const { linkGoogleAccount } = require("../controllers/clientGoogleController");
+const { linkGoogleAccount,getGoogleLinkStatus } = require("../controllers/clientGoogleController");
 const {googleLoginOrSignup,} = require("../controllers/clientGoogleAuthController");
 const {signupWithGoogle,} = require("../controllers/clientGoogleSignupController");
 const clientLoginLimiter = createLoginRateLimiter();
@@ -22,6 +22,7 @@ clientAuthrouter.post("/api/client/reset-password", resetClientPassword);
 
 clientAuthrouter.post("/api/client/google/login",clientLoginLimiter,googleLoginOrSignup);
 clientAuthrouter.post("/api/client/google/link",clientAuthMiddleware,linkGoogleAccount);
+clientAuthrouter.get("/api/client/google/status",clientAuthMiddleware,getGoogleLinkStatus);
 clientAuthrouter.post("/api/client/google/signup",clientLoginLimiter,googleLoginOrSignup);
 
 module.exports = clientAuthrouter;

@@ -96,7 +96,7 @@ export default function Login() {
           <div className="relative z-10">
             <img
               src="/fleetrova-logo.png"
-              alt="FLEETROVA"
+              alt="WESTMOTIVE"
               className="h-12 max-w-[200px] object-contain object-left"
             />
 
@@ -150,7 +150,7 @@ export default function Login() {
           <div className="mb-4 lg:hidden">
             <img
               src="/fleetrova-logo.png"
-              alt="FLEETROVA"
+              alt="WESTMOTIVE"
               className="h-11 max-w-[190px] object-contain object-left"
             />
           </div>
@@ -272,13 +272,13 @@ export default function Login() {
               />
               <p className="text-xs leading-5 text-slate-400">
                 Restricted access. This portal is intended for authorized
-                FLEETROVA administrators only.
+                WESTMOTIVE administrators only.
               </p>
             </div>
           </div>
 
           <p className="mt-4 text-center text-[11px] text-slate-500">
-            © {new Date().getFullYear()} FLEETROVA. All rights reserved.
+            © {new Date().getFullYear()} WESTMOTIVE. All rights reserved.
           </p>
         </div>
       </div>

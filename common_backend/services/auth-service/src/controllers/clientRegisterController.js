@@ -230,10 +230,10 @@ const registerClient = async (req, res) => {
   }
   await sendEmail({
   to: normalizedEmail,
-  subject: "Welcome to FleetRova",
+  subject: "Welcome to WESTMOTIVE",
   text: [
   "Hello,",
-  "Thank you for registering with FleetRova. Your client account has been created.",
+  "Thank you for registering with WESTMOTIVE. Your client account has been created.",
   "Sign in to submit a service request and track its progress.",
 ].join("\n\n"),
 }).catch((error) => {

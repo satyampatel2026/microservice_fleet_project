@@ -111,7 +111,7 @@ export default function ClientSidebar({
         } lg:translate-x-0`}
       >
        
-{/* FLEETROVA Branding */}
+{/* WESTMOTIVE Branding */}
 <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/[0.08] px-3">
   <div className="min-w-0 flex-1 overflow-hidden">
     {/* Expanded Sidebar */}
@@ -130,8 +130,8 @@ export default function ClientSidebar({
       <Link
         to="/client/dashboard"
         onClick={closeMobile}
-        title="FLEETROVA Dashboard"
-        aria-label="FLEETROVA Dashboard"
+        title="WESTMOTIVE Dashboard"
+        aria-label="WESTMOTIVE Dashboard"
         className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-violet-500/10"
       >
         <img

@@ -138,7 +138,7 @@ export default function MobileTracking() {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-[#090b12] p-4 text-white">
       <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111827] p-5 sm:p-6">
-        <p className="text-xs font-semibold tracking-widest text-violet-300">FLEETROVA</p>
+        <p className="text-xs font-semibold tracking-widest text-violet-300">WESTMOTIVE</p>
         <h1 className="mt-2 text-xl font-semibold">Vehicle location sharing</h1>
         <p className="mt-2 text-sm leading-6 text-slate-400">Upon starting, this device's location will be shared for the vehicle. Keep the page open and the screen active.</p>
         <div role="status" className="mt-5 flex items-center gap-2 rounded-xl bg-white/5 p-3 text-sm"><MapPin size={17} />{status}</div>

@@ -100,4 +100,38 @@ async function linkGoogleAccount(req, res) {
   }
 }
 
-module.exports = { linkGoogleAccount};
+async function getGoogleLinkStatus(req, res) {
+  try {
+    const [accounts] = await authDb.query(
+      `SELECT google_sub
+       FROM client_accounts
+       WHERE client_id = ?
+         AND status = 'active'
+       LIMIT 1`,
+      [req.clientId]
+    );
+
+    if (!accounts.length) {
+      return res.status(404).json({
+        success: false,
+        message: "Active client account not found",
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: {
+        linked: Boolean(accounts[0].google_sub),
+      },
+    });
+  } catch (error) {
+    console.error("Get Google link status:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to check Google link status",
+    });
+  }
+}
+
+module.exports = { linkGoogleAccount,getGoogleLinkStatus};

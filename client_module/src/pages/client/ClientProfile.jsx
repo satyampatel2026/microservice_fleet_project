@@ -3,7 +3,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import Swal from "sweetalert2";
 import { Pencil, Upload, Loader2, Save, UserRound, X } from "lucide-react";
-import { getClientProfile, updateClientProfile, uploadClientPhoto,linkGoogleAccount} from "../../services/clientService";
+import { getClientProfile, updateClientProfile, uploadClientPhoto,linkGoogleAccount,getGoogleLinkStatus} from "../../services/clientService";
 import GoogleButton from "../../components/auth/GoogleButton";
 const Toast = Swal.mixin({
   toast: true,
@@ -30,22 +30,53 @@ export default function ClientProfile() {
   const [imageFailed, setImageFailed] = useState(false);
   const [googleLinking, setGoogleLinking] = useState(false);
 const [googleLinkMessage, setGoogleLinkMessage] = useState("");
+const [googleLinkStatus, setGoogleLinkStatus] = useState("checking");
   const fileRef = useRef(null);
   useEffect(() => {
-    let cancelled = false;
+  let cancelled = false;
+
+  async function loadProfileAndGoogleStatus() {
     setLoading(true);
     setError("");
-    getClientProfile().then(result => {
-      if (!cancelled) setProfile(result.data);
-    }).catch(error => {
-      if (!cancelled) setError(error.message);
-    }).finally(() => {
+    setGoogleLinkStatus("checking");
+
+    const [profileResult, googleResult] = await Promise.allSettled([
+      getClientProfile(),
+      getGoogleLinkStatus(),
+    ]);
+
+    if (cancelled) return;
+
+    if (profileResult.status === "rejected") {
+      setError(profileResult.reason.message || "Unable to load profile");
+      return;
+    }
+
+    setProfile(profileResult.value.data);
+
+    if (googleResult.status === "fulfilled") {
+      setGoogleLinkStatus(
+        googleResult.value.data?.linked ? "linked" : "unlinked"
+      );
+    } else {
+      setGoogleLinkStatus("unknown");
+    }
+  }
+
+  loadProfileAndGoogleStatus()
+    .catch((loadError) => {
+      if (!cancelled) {
+        setError(loadError.message || "Unable to load profile");
+      }
+    })
+    .finally(() => {
       if (!cancelled) setLoading(false);
     });
-    return () => {
-      cancelled = true;
-    };
-  }, [retry]);
+
+  return () => {
+    cancelled = true;
+  };
+}, [retry]);
 
   // Selected photo ka local preview. Ye URL backend ko nahi bhejna.
   useEffect(() => {
@@ -131,6 +162,7 @@ const [googleLinkMessage, setGoogleLinkMessage] = useState("");
 
   try {
     await linkGoogleAccount(credential);
+    setGoogleLinkStatus("linked");
     setGoogleLinkMessage("Google account linked successfully.");
     Toast.fire({
       icon: "success",
@@ -232,27 +264,29 @@ const [googleLinkMessage, setGoogleLinkMessage] = useState("");
                   </div>}
                   {photoError && <p role="alert" className="mt-2 text-[11px] text-red-600">{photoError}</p>}
                 </div>
-                <div className="w-full border-t border-white/10 pt-3 sm:ml-auto sm:w-[240px] sm:border-t-0 sm:pt-0">
-  <p className="text-xs font-semibold text-gray-200">
-    Connect Google account
-  </p>
-
-  <p className="my-2 text-[11px] text-gray-400">
-    Link Google to your client account.
-  </p>
-
-  <GoogleButton
-    text="continue_with"
-    onCredential={handleGoogleLink}
-    disabled={googleLinking}
-  />
-
-  {googleLinkMessage && (
-    <p role="status" className="mt-2 text-xs text-gray-300">
-      {googleLinkMessage}
+                {googleLinkStatus === "unlinked" && (
+  <div className="w-full border-t border-white/10 pt-3 sm:ml-auto sm:w-[240px] sm:border-t-0 sm:pt-0">
+    <p className="text-xs font-semibold text-gray-200">
+      Connect Google account
     </p>
-  )}
-</div>  
+
+    <p className="my-2 text-[11px] text-gray-400">
+      Link Google to your client account.
+    </p>
+
+    <GoogleButton
+      text="continue_with"
+      onCredential={handleGoogleLink}
+      disabled={googleLinking}
+    />
+
+    {googleLinkMessage && (
+      <p role="status" className="mt-2 text-xs text-gray-300">
+        {googleLinkMessage}
+      </p>
+    )}  
+  </div>
+)} 
               </div>
 
               {/* Reference ki tarah compact two-column form. */}

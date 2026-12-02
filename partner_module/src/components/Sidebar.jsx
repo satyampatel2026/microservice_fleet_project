@@ -140,7 +140,7 @@ const Sidebar = ({ open, onClose, activePath = "/" }) => {
   >
     <img
       src="/fleetrova-logo.png"
-      alt="FLEETROVA"
+      alt="WESTMOTIVE"
       className="block h-11 w-auto max-w-[190px] object-contain object-left transition-transform duration-300 hover:scale-[1.03]"
     />
   </Link>
@@ -273,7 +273,7 @@ const Sidebar = ({ open, onClose, activePath = "/" }) => {
           </button>
 
           <p className="mt-3 text-center text-[9px] font-medium tracking-wide text-slate-600">
-            © {new Date().getFullYear()} FLEETROVA
+            © {new Date().getFullYear()} WESTMOTIVE
           </p>
         </div>
       </aside>

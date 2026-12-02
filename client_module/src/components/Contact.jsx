@@ -28,7 +28,7 @@ export default function Contact() {
 
           <p className="mt-6 max-w-md text-base leading-8 text-gray-400">
             Have a question, suggestion, or want to learn more about
-            FLEETROVA? Send us a message using the form.
+            WESTMOTIVE? Send us a message using the form.
           </p>
 
           <div className="mt-9 flex items-center gap-3 text-sm text-gray-400">

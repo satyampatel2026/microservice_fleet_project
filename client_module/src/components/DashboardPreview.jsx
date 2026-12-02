@@ -49,7 +49,7 @@ export default function DashboardPreview() {
         <aside className="hidden w-56 shrink-0 border-r border-white/10 bg-[#0c0f17] p-5 lg:block">
           <div className="mb-12 flex items-center gap-2">
               <Link to="/" className="mb-8 flex items-center justify-center !no-underline">
-          <img src="/fleetrova-logo.png" alt="FLEETROVA" className="h-14 w-auto max-w-[240px] object-contain" />
+          <img src="/fleetrova-logo.png" alt="WESTMOTIVE" className="h-14 w-auto max-w-[240px] object-contain" />
         </Link>
           </div>
 

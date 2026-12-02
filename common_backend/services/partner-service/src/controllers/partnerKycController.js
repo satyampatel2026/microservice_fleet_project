@@ -70,7 +70,7 @@ const submitKyc = async (req, res) => {
         paths.push(oldKyc[field] || null);
         continue;
       }
-      const uploaded = await uploadFile(file.buffer, `fleetrova/partners/${partnerId}/kyc/${field}`, true);
+      const uploaded = await uploadFile(file.buffer, `westmotive/partners/${partnerId}/kyc/${field}`, true);
       const document = {
         public_id: uploaded.public_id,
         resource_type: uploaded.resource_type,

@@ -36,7 +36,7 @@ export default function About() {
           className="max-w-3xl"
         >
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-violet-400">
-            About FLEETROVA
+            About WESTMOTIVE
           </p>
 
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -47,7 +47,7 @@ export default function About() {
           </h2>
 
           <p className="mt-6 text-base leading-8 text-gray-400">
-            FLEETROVA is a fleet services platform concept designed to
+            WESTMOTIVE is a fleet services platform concept designed to
             bring vehicle owners and service partners together. Our goal
             is to make discovering, requesting, and managing fleet
             services easier through one seamless digital experience.

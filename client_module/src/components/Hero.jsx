@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 const banners = [
   {
     image: "/fleetrova-hero-road.png",
-    alt: "FLEETROVA sunset highway fleet banner",
+    alt: "WESTMOTIVE sunset highway fleet banner",
     title: "Your fleet. Your journey.",
     highlight: "One connected platform.",
-    description: "Discover vehicle services and connect with service partners through FLEETROVA.",
+    description: "Discover vehicle services and connect with service partners through WESTMOTIVE.",
     tag: "MOVE. MAINTAIN. MANAGE.",
   },
   {
     image: "/fleetrova-hero-city.png",
-    alt: "FLEETROVA city highway fleet banner",
+    alt: "WESTMOTIVE city highway fleet banner",
     title: "Keep your business moving.",
     highlight: "Make every service simpler.",
     description: "Explore maintenance, inspection and fleet assistance services, all in one place.",
@@ -20,7 +20,7 @@ const banners = [
   },
   {
     image: "/fleetrova-hero-workshop.png",
-    alt: "FLEETROVA commercial vehicle workshop",
+    alt: "WESTMOTIVE commercial vehicle workshop",
     title: "Better care for every vehicle.",
     highlight: "Find the right service partner.",
     description: "Explore vehicle maintenance services and discover service partners for your fleet's everyday needs.",
@@ -28,15 +28,15 @@ const banners = [
   },
   {
     image: "/fleetrova-hero-convoy.png",
-    alt: "FLEETROVA fleet convoy on an expressway",
+    alt: "WESTMOTIVE fleet convoy on an expressway",
     title: "Every vehicle has a journey.",
     highlight: "Bring your fleet together.",
-    description: "Find vehicle services through FLEETROVA and connect your business with the people who help keep it moving.",
+    description: "Find vehicle services through WESTMOTIVE and connect your business with the people who help keep it moving.",
     tag: "CONNECTED FLEETS · SIMPLER SERVICE DISCOVERY",
   },
   {
     image: "/fleetrova-hero-inspection.png",
-    alt: "FLEETROVA vehicle inspection team",
+    alt: "WESTMOTIVE vehicle inspection team",
     title: "Give your vehicles attention.",
     highlight: "Explore inspection services.",
     description: "Discover inspection and maintenance services to support your vehicle care, with partner details available in one place.",
@@ -44,7 +44,7 @@ const banners = [
   },
   {
     image: "/fleetrova-hero-logistics.png",
-    alt: "FLEETROVA logistics hub at twilight",
+    alt: "WESTMOTIVE logistics hub at twilight",
     title: "Your business keeps moving.",
     highlight: "Your services should too.",
     description: "From workshop maintenance to fleet assistance, explore the services that fit your commercial vehicle operations.",
@@ -129,8 +129,8 @@ export default function Hero() {
   const imageHeight = "h-[220px] sm:h-[320px] lg:h-[420px] xl:h-[460px]";
 
   return (
-    <section id="home" aria-label="FLEETROVA highlights" className="relative overflow-hidden bg-[#090b12] text-white">
-      <div role="region" aria-roledescription="carousel" aria-label="FLEETROVA banners" className="relative isolate overflow-hidden">
+    <section id="home" aria-label="WESTMOTIVE highlights" className="relative overflow-hidden bg-[#090b12] text-white">
+      <div role="region" aria-roledescription="carousel" aria-label="WESTMOTIVE banners" className="relative isolate overflow-hidden">
         {/* Background sirf decoration hai. Main image contain hai, isliye nahi kategi. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <img src={banner.image} alt="" className="h-full w-full scale-110 object-cover opacity-25 blur-2xl" />
@@ -142,7 +142,7 @@ export default function Hero() {
           {banner.title && (
             <div className="order-2 flex items-center px-6 pb-12 pt-4 md:order-1 md:py-8 lg:pl-10 xl:pl-14">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-violet-300">FLEETROVA</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-violet-300">WESTMOTIVE</p>
                 <TypewriterHeading key={banner.image} title={banner.title} highlight={banner.highlight} reduceMotion={reduceMotion} tabHidden={tabHidden} />
                 <p className="mt-4 max-w-md text-xs leading-6 text-slate-300 lg:text-sm">{banner.description}</p>
                 <p className="mt-4 text-[9px] uppercase tracking-[0.18em] text-slate-400">{banner.tag}</p>

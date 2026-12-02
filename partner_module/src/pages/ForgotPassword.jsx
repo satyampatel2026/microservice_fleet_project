@@ -639,7 +639,7 @@ const ForgotPassword = () => {
           </div>
 
           <p className="text-[11px] text-slate-500">
-            © 2026 FLEETROVA. All rights reserved.
+            © 2026 WESTMOTIVE. All rights reserved.
           </p>
         </div>
       </div>

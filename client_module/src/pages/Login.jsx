@@ -150,7 +150,7 @@ export default function Login() {
         >
           <img
             src="/fleetrova-logo.png"
-            alt="FLEETROVA"
+            alt="WESTMOTIVE"
             className="h-8 w-auto max-w-[180px] object-contain"
           />
         </Link>
@@ -378,7 +378,7 @@ export default function Login() {
 
         {/* Copyright */}
         <p className="mt-2.5 text-center text-[11px] text-gray-600">
-          &copy; {new Date().getFullYear()} FleetRova. All rights reserved.
+          &copy; {new Date().getFullYear()} WESTMOTIVE. All rights reserved.
         </p>
       </div>
 

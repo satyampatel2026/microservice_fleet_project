@@ -57,6 +57,7 @@ app.use(
     "/api/client/google/link",
     "/api/client/google/login",
     "/api/client/google/signup",
+    "/api/client/google/status",
   ],
   proxyTo(process.env.AUTH_SERVICE_URL)
 );  

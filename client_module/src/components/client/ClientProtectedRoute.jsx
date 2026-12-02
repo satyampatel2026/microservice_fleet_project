@@ -1,92 +1,70 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import { getClientProfile } from "../../services/clientService";
-import { getVehicles } from "../../services/vehicleService";
+import { checkClientAuth } from "../../services/clientService";
 
-export default function ClientVerifiedRoute() {
-  const [state, setState] = useState("checking");
+export default function ClientProtectedRoute() {
+  const [loading, setLoading] = useState(true);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
 
-    async function checkVerification() {
-      setState((prev) => (prev === "ready" ? "ready" : "checking"));
+    async function checkLogin() {
+      setLoading(true);
+      setError("");
 
       try {
-        const [profileResult, vehiclesResult] = await Promise.all([
-          getClientProfile(),
-          getVehicles(),
-        ]);
-
-        const profileVerified =
-          profileResult.data?.business_verification_status === "verified";
-
-        const vehicles = Array.isArray(vehiclesResult.data)
-          ? vehiclesResult.data
-          : [];
-
-        const hasVerifiedVehicle = vehicles.some(
-          (vehicle) => vehicle.approval_status === "verified"
-        );
-
+        await checkClientAuth();
+        if (!cancelled) setLoggedIn(true);
+      } catch (err) {
         if (cancelled) return;
 
-        if (!profileVerified) {
-          setState("profile");
-        } else if (!hasVerifiedVehicle) {
-          setState("vehicle");
+        if (err.status === 401 || err.status === 403) {
+          setLoggedIn(false);
         } else {
-          setState("ready");
+          setError(err.message || "Unable to check your login.");
         }
-      } catch {
-        if (!cancelled) setState("error");
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     }
 
-    checkVerification();
+    checkLogin();
 
     return () => {
       cancelled = true;
     };
   }, [retry]);
 
-  if (state === "checking") {
+  if (loading) {
     return (
-      <div
+      <main
         role="status"
-        className="flex min-h-[240px] w-full items-center justify-center rounded-xl border border-white/10 bg-[#121724] p-6 text-xs text-gray-400"
+        className="flex min-h-screen items-center justify-center bg-[#090b12] text-sm text-white"
       >
-        Checking profile and vehicle verification...
-      </div>
+        Checking login...
+      </main>
     );
   }
 
-  if (state === "error") {
+  if (error) {
     return (
-      <div
-        role="alert"
-        className="flex min-h-[240px] w-full flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#121724] p-6 text-xs text-white"
-      >
-        <p>Unable to check your verification status.</p>
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#090b12] p-6 text-white">
+        <p role="alert">{error}</p>
         <button
           type="button"
           onClick={() => setRetry((value) => value + 1)}
-          className="rounded-lg bg-violet-500 px-4 py-2 font-semibold text-white hover:bg-violet-400"
+          className="rounded-lg bg-violet-500 px-4 py-2 font-semibold"
         >
           Retry
         </button>
-      </div>
+      </main>
     );
   }
 
-  if (state === "profile") {
-    return <Navigate to="/client/profile" replace />;
-  }
-
-  if (state === "vehicle") {
-    return <Navigate to="/client/vehicles" replace />;
-  }
+  if (!loggedIn) return <Navigate to="/login" replace />;
 
   return <Outlet />;
 }

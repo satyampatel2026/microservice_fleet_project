@@ -162,7 +162,7 @@ const registerPartnerV2 = async (req, res) => {
       try {
    await axios.post(`${PARTNER_SERVICE_URL}/internal/partners/${partnerId}/notifications`,
     {
-      title: "Welcome to Fleetrova",
+      title: "Welcome to WESTMOTIVE",
       message: "Your partner account is ready.",
       notification_type: "welcome",
       request_id: null,
@@ -175,10 +175,10 @@ const registerPartnerV2 = async (req, res) => {
 }
 await sendEmail({
   to: normalizedEmail,
-  subject: "Welcome to the FleetRova Partner Network",
+  subject: "Welcome to the WESTMOTIVE Partner Network",
  text: [
   "Hello,",
-  "Thank you for registering as a FleetRova service partner. Your partner account has been created.",
+  "Thank you for registering as a WESTMOTIVE service partner. Your partner account has been created.",
   "Sign in to the partner portal to review your profile and complete any pending onboarding steps.",
 ].join("\n\n"),
 }).catch((error) => {

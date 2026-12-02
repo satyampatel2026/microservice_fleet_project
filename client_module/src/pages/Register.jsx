@@ -204,14 +204,14 @@ export default function Register() {
       <div className="pointer-events-none absolute bottom-6 right-1/4 h-64 w-64 rounded-full bg-indigo-500/10 blur-[100px]" />
 
       <div className="relative z-10 flex w-full max-w-[540px] flex-col items-center">
-        {/* 1. FleetRova logo at the top */}
+        {/* 1. WESTMOTIVE logo at the top */}
         <Link
           to="/"
           className="mb-2.5 flex items-center justify-center transition-opacity hover:opacity-90 !no-underline"
         >
           <img
             src="/fleetrova-logo.png"
-            alt="FLEETROVA"
+            alt="WESTMOTIVE"
             className="h-8 w-auto max-w-[185px] object-contain"
           />
         </Link>
@@ -232,7 +232,7 @@ export default function Register() {
                   Create your account
                 </h1>
                 <p className="text-xs text-gray-400">
-                  Join FleetRova and manage your fleet service needs.
+                  Join WESTMOTIVE and manage your fleet service needs.
                 </p>
               </div>
             </div>
@@ -649,7 +649,7 @@ export default function Register() {
 
         {/* 12. Copyright text */}
         <p className="mt-2 text-center text-[11px] text-gray-500">
-          &copy; {new Date().getFullYear()} FleetRova. All rights reserved.
+          &copy; {new Date().getFullYear()} WESTMOTIVE. All rights reserved.
         </p>
       </div>
 

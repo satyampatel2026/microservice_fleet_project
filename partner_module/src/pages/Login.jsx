@@ -207,7 +207,7 @@ const Login = () => {
 <div className="relative z-10 flex shrink-0 items-center gap-3">
   <img
     src="/fleetrova-logo.png"
-    alt="FLEETROVA"
+    alt="WESTMOTIVE"
     className="h-10 w-auto max-w-[180px] object-contain drop-shadow-[0_8px_20px_rgba(20,184,166,0.18)] transition-transform duration-300 hover:scale-[1.03]"
   />
 
@@ -307,7 +307,7 @@ const Login = () => {
                     </span>
                   </div>
                   <span className="text-[10px] font-semibold text-teal-300">
-                    FLEETROVA
+                    WESTMOTIVE
                   </span>
                 </div>
               </div>
@@ -324,7 +324,7 @@ const Login = () => {
   <div className="flex items-center gap-3">
     <img
       src="/fleetrova-icon.png"
-      alt="FLEETROVA"
+      alt="WESTMOTIVE"
       className="h-11 w-11 rounded-xl object-contain shadow-[0_5px_18px_rgba(15,118,110,0.12)]"
     />
 
@@ -557,7 +557,7 @@ const Login = () => {
 
               {/* Sign Up */}
               <p className="mt-4 text-center text-xs text-slate-500">
-                New to FLEETROVA?{" "}
+                New to WESTMOTIVE?{" "}
                 <Link
                   to="/register"
                   className="inline-flex items-center gap-1 font-bold text-teal-700 transition-colors hover:text-teal-900"
@@ -584,7 +584,7 @@ const Login = () => {
 
           {/* Bottom Footer */}
           <div className="px-6 pb-3 text-center text-[11px] text-slate-400 lg:px-10">
-            © 2026 FLEETROVA. All rights reserved.
+            © 2026 WESTMOTIVE. All rights reserved.
           </div>
         </main>
       </div>

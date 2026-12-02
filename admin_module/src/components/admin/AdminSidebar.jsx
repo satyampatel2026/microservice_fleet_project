@@ -101,8 +101,8 @@ function SidebarContent({
   return <aside className="theme-sidebar flex h-full w-72 flex-col overflow-hidden border-r shadow-sm">
       {/* Brand header */}
       <div className="flex h-24 shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] px-5">
-        <Link to="/admin/dashboard" onClick={onClose} aria-label="FLEETROVA Admin Dashboard" className="flex min-w-0 flex-1 flex-col items-start justify-center">
-          <img src="/fleetrova-logo.png" alt="FLEETROVA" className="h-14 max-w-full object-contain object-left" />
+        <Link to="/admin/dashboard" onClick={onClose} aria-label="WESTMOTIVE Admin Dashboard" className="flex min-w-0 flex-1 flex-col items-start justify-center">
+          <img src="/fleetrova-logo.png" alt="WESTMOTIVE" className="h-14 max-w-full object-contain object-left" />
         </Link>
 
         <button type="button" onClick={onClose} aria-label="Close sidebar" className="rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white lg:hidden">

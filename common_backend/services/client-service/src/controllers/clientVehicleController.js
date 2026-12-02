@@ -85,7 +85,7 @@ async function saveVehicleRegistration(req, res) {
       format: old.rc_format
     };
     if (req.file) {
-      uploaded = await uploadFile(req.file.buffer, `fleetrova/clients/${req.clientId}/vehicle-rc`, true);
+      uploaded = await uploadFile(req.file.buffer, `westmotive/clients/${req.clientId}/vehicle-rc`, true);
       rc = uploaded;
       if (old.rc_public_id) oldRc = {
         public_id: old.rc_public_id,

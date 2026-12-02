@@ -40,7 +40,9 @@ export default function ClientVerifiedRoute() {
           setState("ready");
         }
       } catch {
-        if (!cancelled) setState("error");
+        if (!cancelled) {
+          setState("error");
+        }
       }
     }
 
@@ -52,28 +54,33 @@ export default function ClientVerifiedRoute() {
   }, [retry]);
 
   if (state === "checking") {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-[#090b12] text-sm text-white">
-        Checking profile and vehicle verification...
-      </main>
-    );
-  }
+  return (
+    <section
+      role="status"
+      className="flex min-h-[240px] w-full items-center justify-center rounded-xl border border-white/10 bg-[#121724] p-6 text-sm text-gray-400"
+    >
+      Checking profile and vehicle verification...
+    </section>
+  );
+}
 
-  if (state === "error") {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#090b12] p-6 text-white">
-        <p>Unable to check your verification status.</p>
-        <button
-          type="button"
-          onClick={() => setRetry((value) => value + 1)}
-          className="rounded-lg bg-violet-500 px-4 py-2"
-        >
-          Retry
-        </button>
-      </main>
-    );
-  }
-
+if (state === "error") {
+  return (
+    <section
+      role="alert"
+      className="flex min-h-[240px] w-full flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-[#121724] p-6 text-sm text-white"
+    >
+      <p>Unable to check your verification status.</p>
+      <button
+        type="button"
+        onClick={() => setRetry((value) => value + 1)}
+        className="rounded-lg bg-violet-500 px-4 py-2 font-semibold hover:bg-violet-400"
+      >
+        Retry
+      </button>
+    </section>
+  );
+}
   if (state === "profile") {
     return <Navigate to="/client/profile" replace />;
   }

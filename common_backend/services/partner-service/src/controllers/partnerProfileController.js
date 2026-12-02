@@ -73,7 +73,7 @@ const updateMyProfile = async (req, res) => {
 
     // Photo optional hai. Na bhejne par existing photo rahegi.
     if (req.file) {
-      uploadedPhoto = await uploadFile(req.file.buffer, `fleetrova/partners/${req.partnerId}/profile`);
+      uploadedPhoto = await uploadFile(req.file.buffer, `westmotive/partners/${req.partnerId}/profile`);
       photoUrl = uploadedPhoto.secure_url;
       photoId = uploadedPhoto.public_id;
       oldPhotoId = partner.photo_public_id;
@@ -139,7 +139,7 @@ const updateMyPhoto = async (req, res) => {
       return res.status(403).json({ success: false, message: "Partner account is unavailable" });
     }
     oldPhotoId = partners[0].photo_public_id;
-    uploaded = await uploadFile(req.file.buffer, `fleetrova/partners/${req.partnerId}/profile`);
+    uploaded = await uploadFile(req.file.buffer, `westmotive/partners/${req.partnerId}/profile`);
     await connection.query("UPDATE partners SET photo_url = ?, photo_public_id = ? WHERE partner_id = ?",
       [uploaded.secure_url, uploaded.public_id, req.partnerId]);
     await connection.commit();

@@ -27,10 +27,10 @@ export default function PrivacyPolicy() {
               # Privacy Policy
 
 **Effective date:** 25 October 2026 
-**Business:**TNPLab Pvt Ltd, operating as FleetRova  
+**Business:**TNPLab Pvt Ltd, operating as WESTMOTIVE  
 **Privacy contact:**s7515722@gmail.com
 
-FleetRova provides a platform for clients to access garage and vehicle-related services. This policy explains how we collect, use and protect personal information when you use our website and services.
+WESTMOTIVE provides a platform for clients to access garage and vehicle-related services. This policy explains how we collect, use and protect personal information when you use our website and services.
 
 ## 1. Information We Collect
 
@@ -59,7 +59,7 @@ We use personal information to:
 
 ## 3. Cookies and Security Verification
 
-FleetRova uses an authentication cookie to maintain your login session. Our login cookie is configured as HTTP-only, which prevents ordinary browser JavaScript from reading it.
+WESTMOTIVE uses an authentication cookie to maintain your login session. Our login cookie is configured as HTTP-only, which prevents ordinary browser JavaScript from reading it.
 
 We also use Cloudflare Turnstile for security verification. Turnstile may process browser, device and network information according to Cloudflare’s privacy practices.
 
@@ -79,7 +79,7 @@ Some service providers may process information in countries other than your own.
 
 Password-reset OTPs are sent to your registered email address. OTPs and temporary reset tokens have expiration limits, and verification attempts are restricted.
 
-Keep your email account secure. FleetRova support will not need you to disclose your password or OTP.
+Keep your email account secure. WESTMOTIVE support will not need you to disclose your password or OTP.
 
 ## 6. Data Retention
 
@@ -107,7 +107,7 @@ We may update this policy as our services or data practices change. The current 
 
 For privacy questions or requests, contact:
 
-**TNPLab Pvt Ltd — FleetRova**  
+**TNPLab Pvt Ltd — WESTMOTIVE**  
 **Email:**s7515722@gmail.com
 **Address:**F-318 Rajharsh Colony Kolar Road Bhopal (M.P.)-462042
             </p>

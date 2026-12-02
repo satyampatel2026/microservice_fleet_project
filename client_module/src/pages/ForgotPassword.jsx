@@ -113,7 +113,7 @@ const [error, setError] = useState("");
           to="/"
          className="mb-8 flex items-center justify-center !no-underline"
         >
-      <img src="/fleetrova-logo.png" alt="FLEETROVA" className="h-14 w-auto max-w-[240px] object-contain"/>
+      <img src="/fleetrova-logo.png" alt="WESTMOTIVE" className="h-14 w-auto max-w-[240px] object-contain"/>
         </Link>
 
         <div className="rounded-3xl border border-white/10 bg-[#111521] p-7 shadow-2xl sm:p-10">

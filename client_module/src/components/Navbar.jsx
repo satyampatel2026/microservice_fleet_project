@@ -43,7 +43,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#090b12]/85 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 py-4">
         {/* Logo */}
-        {/* FLEETROVA Logo */}
+        {/* WESTMOTIVE Logo */}
 <BrandLogo to="/" size="md" className="shrink-0" />
 
         {/* Desktop Navigation */}
