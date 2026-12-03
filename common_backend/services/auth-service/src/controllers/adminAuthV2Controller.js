@@ -1,6 +1,7 @@
 const authDb = require("../model/authDb");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const ADMIN_SERVICE_URL =process.env.ADMIN_SERVICE_URL || "http://localhost:5002";
 
 const loginUserV2 = async (req, res) => {
   const { email, password } = req.body;
@@ -13,7 +14,7 @@ const loginUserV2 = async (req, res) => {
   }
 
   try {
-    // STEP 1: Credentials Auth Database se fetch karo
+    // STEP 1: Credentials Auth Database settp://localhost:5002 fetch karo
     const [accounts] = await authDb.query(
       `SELECT admin_id AS account_id, password_hash, status
          FROM admin_accounts
@@ -51,7 +52,7 @@ const loginUserV2 = async (req, res) => {
 
     // STEP 3: Admin Service se authorization check karo
     const response = await fetch(
-      `http://localhost:5002/internal/admin/users/${account.account_id}/authorization`,
+      `${ADMIN_SERVICE_URL}/internal/admin/users/${account.account_id}/authorization`,
       {
         headers: {
           "x-internal-service-key": process.env.INTERNAL_SERVICE_KEY,
