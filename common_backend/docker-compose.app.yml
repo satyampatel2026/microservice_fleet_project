@@ -86,6 +86,7 @@ services:
       DB_USER: ${MYSQL_APP_USER}
       DB_PASSWORD: ${MYSQL_APP_PASSWORD}
       ADMIN_SERVICE_URL: http://admin-service:5002
+      PAYMENT_SERVICE_URL: http://payment-service:5006
     volumes:
       - ./services/firebase-service-account.json:/firebase-service-account.json:ro
     depends_on:
@@ -129,7 +130,9 @@ services:
       DB_NAME: fleet_payment_db
       DB_USER: ${MYSQL_APP_USER}
       DB_PASSWORD: ${MYSQL_APP_PASSWORD}
+      AUTH_SERVICE_URL: http://auth-service:5001
       CLIENT_SERVICE_URL: http://client-service:5004
+      PARTNER_SERVICE_URL: http://partner-service:5003
     depends_on:
       - mysql
     restart: unless-stopped

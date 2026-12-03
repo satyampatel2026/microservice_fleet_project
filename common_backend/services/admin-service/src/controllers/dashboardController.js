@@ -1,5 +1,6 @@
 const connection = require("../model/db");
 const axios = require("axios");
+const PARTNER_SERVICE_URL =process.env.PARTNER_SERVICE_URL || "http://localhost:5003";
 
 const getDashboardStats = async (req, res) => {
   try {
@@ -18,7 +19,7 @@ const getDashboardStats = async (req, res) => {
 
     // Partner-service se partner count
     const partnerResponse = await axios.get(
-      "http://localhost:5003/api/admin/partners/total",
+      `${PARTNER_SERVICE_URL}/api/admin/partners/total`,
       {
         headers: {
           Cookie: req.headers.cookie || "",

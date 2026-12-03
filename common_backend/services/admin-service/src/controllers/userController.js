@@ -1,5 +1,6 @@
 const connection = require("../model/db");
 const bcrypt = require("bcrypt");
+const AUTH_SERVICE_URL =process.env.AUTH_SERVICE_URL || "http://localhost:5001";
 
 // ================= TOTAL USERS =================
 
@@ -79,7 +80,7 @@ const postUser = async (req, res) => {
 
     // Auth Service me employee ka login account create karo
     const response = await fetch(
-      "http://localhost:5001/internal/auth/admin-accounts",
+      `${AUTH_SERVICE_URL}/internal/auth/admin-accounts`,
       {
         method: "POST",
         headers: {
@@ -310,7 +311,7 @@ const updateUser = async (req, res) => {
 
     // Pehle Auth Service update karo
     const response = await fetch(
-      `http://localhost:5001/internal/auth/admin-accounts/${userId}`,
+      `${AUTH_SERVICE_URL}/internal/auth/admin-accounts/${userId}`,
       {
         method: "PATCH",
         headers: {
@@ -401,7 +402,7 @@ const deleteUser = async (req, res) => {
     // Pehle login account disable karo.
     // Isse deletion ke beech employee login nahi kar payega.
     const disableResponse = await fetch(
-      `http://localhost:5001/internal/auth/admin-accounts/${userId}`,
+      `${AUTH_SERVICE_URL}/internal/auth/admin-accounts/${userId}`,
       {
         method: "PATCH",
         headers: {
@@ -521,7 +522,7 @@ const updateUserStatus = async (req, res) => {
 
     // Auth Service ko update karo
     const response = await fetch(
-      `http://localhost:5001/internal/auth/admin-accounts/${userId}`,
+      `${AUTH_SERVICE_URL}/internal/auth/admin-accounts/${userId}`,
       {
         method: "PATCH",
         headers: {

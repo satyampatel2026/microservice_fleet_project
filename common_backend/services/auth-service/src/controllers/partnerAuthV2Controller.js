@@ -2,6 +2,7 @@ const authDb = require("../model/authDb");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const axios = require("axios");
+const PARTNER_SERVICE_URL =process.env.PARTNER_SERVICE_URL || "http://localhost:5003";
 
 const loginPartnerV2 = async (req, res) => {
   try {
@@ -53,7 +54,7 @@ const loginPartnerV2 = async (req, res) => {
 
     // Step 2: Partner Service se current profile lo
     const partnerResponse = await axios.get(
-      `http://localhost:5003/internal/partners/${account.account_id}/profile`,
+      `${PARTNER_SERVICE_URL}/internal/partners/${account.account_id}/profile`,
       {
         headers: {
           "x-internal-service-key":
