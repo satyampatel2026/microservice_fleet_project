@@ -80,6 +80,7 @@ services:
     env_file: ./services/client-service/.env
     environment:
       SERVER_PORT: "5004"
+      AUTH_SERVICE_URL: http://auth-service:5001
       DB_HOST: mysql
       DB_PORT: "3306"
       DB_NAME: client_db
@@ -90,6 +91,7 @@ services:
       - ./services/firebase-service-account.json:/firebase-service-account.json:ro
     depends_on:
       - mysql
+      - auth-service
     restart: unless-stopped
 
   partner-service:
