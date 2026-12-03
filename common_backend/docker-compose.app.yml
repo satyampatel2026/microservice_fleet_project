@@ -45,7 +45,6 @@ services:
       ADMIN_SERVICE_URL: http://admin-service:5002
     depends_on:
       - mysql
-      - client-service
       - partner-service
     restart: unless-stopped
 
