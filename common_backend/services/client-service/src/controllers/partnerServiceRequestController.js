@@ -178,7 +178,7 @@ const updatePartnerJobStatus = async (req, res) => {
 
     const [result] = await db.query(
       `UPDATE vehicle_service_requests
-       SET status = ?, updated_at = UTC_TIMESTAMP(),
+       SET status = ?, updated_at = UTC_TIMESTAMP()
        WHERE request_id = ?
          AND assigned_partner_id = ?
          AND status = ?
