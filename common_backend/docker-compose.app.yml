@@ -142,7 +142,13 @@ services:
     env_file: ./services/tracking-service/.env
     environment:
       SERVICE_PORT: "5005"
+      AUTH_SERVICE_URL: http://auth-service:5001
+      ADMIN_SERVICE_URL: http://admin-service:5002
+      CLIENT_SERVICE_URL: http://client-service:5004
       MONGODB_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/fleet_tracking?authSource=admin
     depends_on:
       - mongodb
+      - auth-service
+      - admin-service
+      - client-service
     restart: unless-stopped
