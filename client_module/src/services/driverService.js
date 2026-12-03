@@ -1,4 +1,5 @@
-const API_URL = "/api/client/drivers";
+import { API_BASE_URL } from "../config/api";
+const API_URL = `${API_BASE_URL}/api/client/drivers`;
 
 async function request(path = "", method = "GET", body) {
   const response = await fetch(API_URL + path, {

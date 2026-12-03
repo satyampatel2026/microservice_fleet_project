@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 async function request(path, options = {}) {
   const response = await fetch(path, {
     ...options,
@@ -18,12 +19,12 @@ async function request(path, options = {}) {
 }
 
 export function getClientNotifications() {
-  return request("/api/client/notifications");
+  return request(`${API_BASE_URL}/api/client/notifications`);
 }
 
 export function markClientNotificationRead(notificationId) {
   return request(
-    `/api/client/notifications/${notificationId}/read`,
+    `${API_BASE_URL}/api/client/notifications/${notificationId}/read`,
     { method: "PATCH" }
   );
 }

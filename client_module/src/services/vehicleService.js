@@ -1,4 +1,5 @@
-const API_URL = "";
+import { API_BASE_URL } from "../config/api";
+const API_URL = `${API_BASE_URL}`;
 async function request(path, method = "GET", body) {
   const isFile = body instanceof FormData;
   const response = await fetch(API_URL + path, {

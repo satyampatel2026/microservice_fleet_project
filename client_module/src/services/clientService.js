@@ -1,4 +1,5 @@
-const BASE_URL = "/api/client";
+import { API_BASE_URL } from "../config/api";
+const BASE_URL = `${API_BASE_URL}/api/client`;
 
 // Ye common function backend ko request bhejta hai.
 async function request(path, method, body) {

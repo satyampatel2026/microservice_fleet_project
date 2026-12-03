@@ -1,4 +1,5 @@
-const BASE_URL="/api/client/service-requests";
+import { API_BASE_URL } from "../config/api";
+const BASE_URL=`${API_BASE_URL}/api/client/service-requests`;
 
 async function request(path="", {method="GET", body, signal}={}){
     const response =await fetch(`${BASE_URL}${path}`,{
