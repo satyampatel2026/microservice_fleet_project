@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../config/api";
 import Chart from "react-apexcharts";
 import { getClients } from "../../services/clientService";
 import { getPartners } from "../../services/partnerService";
@@ -115,7 +116,7 @@ function DashboardCharts({ requests, dark }) {
 }
 
 async function getVehicleTotal() {
-  const response = await fetch("http://localhost:5000/api/admin/verification/vehicles?status=all&page=1", {
+  const response = await fetch(`${API_BASE_URL}/api/admin/verification/vehicles?status=all&page=1`, {
     credentials: "include",
   });
   if (!response.ok) throw new Error("Vehicle total unavailable");

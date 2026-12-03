@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import { getToken, onMessage } from "firebase/messaging";
 import { getPartnerMessaging } from "../firebase";
 
@@ -26,7 +27,7 @@ export async function enablePartnerPush() {
 
   if (!token) throw new Error("Firebase push token nahi mila.");
 
-  const response = await fetch("http://localhost:5000/api/partner/push-token", {
+  const response = await fetch(`${API_BASE_URL}/api/partner/push-token`, {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },

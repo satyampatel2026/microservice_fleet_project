@@ -8,14 +8,23 @@ const { createProxyMiddleware } = require("http-proxy-middleware");
 const app = express();
 
 app.use(helmet());
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "http://localhost:5175"
-  ],
-  credentials: true,
-}));
+const allowedOrigins = (
+  process.env.CORS_ORIGINS ||
+  "http://localhost:5173,http://localhost:5174,http://localhost:5175"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Browser Origin ke bina request (jaise server-to-server) allow hai.
+      callback(null, !origin || allowedOrigins.includes(origin));
+    },
+    credentials: true,
+  })
+);
 
 const proxyTo = (target) =>
   createProxyMiddleware({

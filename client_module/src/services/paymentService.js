@@ -1,4 +1,5 @@
-const paymentApi = "http://localhost:5000/api/client/payments/orders";
+import { API_BASE_URL } from "../config/api";
+const paymentApi = `${API_BASE_URL}/api/client/payments/orders`;
 
 async function postPayment(path, body) {
   const response = await fetch(`${paymentApi}${path}`, {

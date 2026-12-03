@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 import { useEffect, useState } from "react";
 import { getPartners } from "../../services/partnerService";
 
-const base = "http://localhost:5000/api/admin/finance/payouts";
+const base = `${API_BASE_URL}/api/admin/finance/payouts`;
 const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800";
 const primary = "rounded-lg bg-violet-700 px-3 py-2 text-sm text-white disabled:opacity-50";
 const rupees = value => Number(value).toLocaleString("en-IN", { style: "currency", currency: "INR" });

@@ -1,4 +1,6 @@
-const API_URL ="http://localhost:5000/api/tracking/admin/vehicles";
+import { API_BASE_URL } from "../config/api";
+
+const API_URL =`${API_BASE_URL}/api/tracking/admin/vehicles`;
 
 export async function getAdminTracking(signal) {
   const response = await fetch(API_URL, {

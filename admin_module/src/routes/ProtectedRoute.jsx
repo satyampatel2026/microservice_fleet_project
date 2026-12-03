@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config/api";
 import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectedRoute = () => {
@@ -9,7 +10,7 @@ const ProtectedRoute = () => {
     const checkAuth = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/admin/auth/verify",
+          `${API_BASE_URL}/api/admin/auth/verify`,
           {
             method: "GET",
             credentials: "include",

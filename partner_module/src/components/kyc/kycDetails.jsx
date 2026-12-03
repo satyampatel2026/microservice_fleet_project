@@ -1,15 +1,13 @@
-
+import { API_BASE_URL } from "../../config/api";
 import {
   FileText,
   ExternalLink,
   Pencil,
   ShieldCheck,
   CheckCircle2,
-  AlertCircle,
+  AlertCircle,  
   Building2,
 } from "lucide-react";
-
-const API_BASE_URL = "http://localhost:5000";
 
 const getDocumentUrl = (document, documentType) => {
   if (!document) return "";

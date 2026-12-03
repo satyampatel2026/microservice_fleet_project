@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../../config/api";
 import {
   X,
   ShieldCheck,
@@ -297,7 +297,7 @@ const KycFormModal = ({
                     key={type}
                     type={type}
                     document={kyc?.[type] ? {
-                      url: `http://localhost:5000/api/partner/kyc/document/${type.replace("_document", "")}`,
+                      url: `${API_BASE_URL}/api/partner/kyc/document/${type.replace("_document", "")}`,
                       name: "Existing document",
                     } : null}
                     selectedFile={formik.values[type]}

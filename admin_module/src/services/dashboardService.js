@@ -1,5 +1,7 @@
-const USERS_API_URL = "http://localhost:5000/api/admin/users/total";
-const PARTNERS_API_URL = "http://localhost:5000/api/admin/partners/total";
+import { API_BASE_URL } from "../config/api";
+
+const USERS_API_URL = `${API_BASE_URL}/api/admin/users/total`;
+const PARTNERS_API_URL = `${API_BASE_URL}/api/admin/partners/total`;
 
 export async function getDashboardData() {
   const [usersResponse, partnersResponse] = await Promise.all([

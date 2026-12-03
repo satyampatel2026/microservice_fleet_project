@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:5000/api/admin";
+import { API_BASE_URL } from "../config/api";
+
+const API_URL = `${API_BASE_URL}/api/admin`;
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_URL}${path}`, {

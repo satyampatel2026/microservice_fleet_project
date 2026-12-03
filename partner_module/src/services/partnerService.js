@@ -1,5 +1,5 @@
-
-const AUTH_URL = "http://localhost:5000/api/partner";
+import { API_BASE_URL } from "../config/api";
+const AUTH_URL = `${API_BASE_URL}/api/partner`;
 
 async function request(url, options = {}) {
   const response = await fetch(url, {
@@ -99,7 +99,7 @@ export async function verifyAuth() {
 // Public category and service catalog
 export async function getPartnerServiceCatalog() {
   return request(
-    "http://localhost:5000/api/partner/service-catalog",
+    `${API_BASE_URL}/api/partner/service-catalog`,
     {
       method: "GET",
     }
@@ -111,7 +111,7 @@ export async function getPartnerServiceCatalog() {
 // Logged-in partner ki selected services
 export async function getMyServices() {
   return request(
-    "http://localhost:5000/api/partner/my-services",
+    `${API_BASE_URL}/api/partner/my-services`,
     {
       method: "GET",
     }
@@ -121,7 +121,7 @@ export async function getMyServices() {
 // Partner ki services add/remove/update
 export async function updateMyServices(serviceIds) {
   return request(
-    "http://localhost:5000/api/partner/my-services",
+    `${API_BASE_URL}/api/partner/my-services`,
     {
       method: "PUT",
       headers: {
@@ -148,14 +148,14 @@ export async function uploadPartnerPhoto(formData) {
 }
 
 export async function getMyAssignedJobs() {
-  return request("http://localhost:5000/api/partner/jobs", {
+  return request(`${API_BASE_URL}/api/partner/jobs`, {
     method: "GET",
   });
 }
 
 export function updateMyJobStatus(requestId, status) {
   return request(
-    `http://localhost:5000/api/partner/jobs/${requestId}/status`,
+    `${API_BASE_URL}/api/partner/jobs/${requestId}/status`,
     {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -166,7 +166,7 @@ export function updateMyJobStatus(requestId, status) {
 
 export function declineMyJob(requestId, reason) {
   return request(
-    `http://localhost:5000/api/partner/jobs/${requestId}/decline`,
+    `${API_BASE_URL}/api/partner/jobs/${requestId}/decline`,
     {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -176,12 +176,12 @@ export function declineMyJob(requestId, reason) {
 }
 
 export function getPartnerNotifications() {
-  return request("http://localhost:5000/api/partner/notifications");
+  return request(`${API_BASE_URL}/api/partner/notifications`);
 }
 
 export function markPartnerNotificationRead(notificationId) {
   return request(
-    `http://localhost:5000/api/partner/notifications/${notificationId}/read`,
+    `${API_BASE_URL}/api/partner/notifications/${notificationId}/read`,
     { method: "PATCH" }
   );
 }

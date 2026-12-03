@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:5000/api/admin";
+import { API_BASE_URL } from "../config/api";
+const API_URL = `${API_BASE_URL}/api/admin`;
 
 export async function sendClientNotification(clientId, { title, message }) {
   const response = await fetch(

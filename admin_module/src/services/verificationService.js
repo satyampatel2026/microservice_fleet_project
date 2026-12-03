@@ -1,4 +1,6 @@
-const BASE = "http://localhost:5000/api/admin/verification";
+import { API_BASE_URL } from "../config/api";
+
+const BASE = `${API_BASE_URL}/api/admin/verification`;
 async function request(path, method = "GET", body, signal) {
   const response = await fetch(BASE + path, {
     method,

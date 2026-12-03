@@ -28,7 +28,7 @@ export default function PrivacyPolicy() {
 
 **Effective date:** 25 October 2026 
 **Business:**TNPLab Pvt Ltd, operating as WESTMOTIVE  
-**Privacy contact:**s7515722@gmail.com
+**Privacy contact:**info@westmotive.com
 
 WESTMOTIVE provides a platform for clients to access garage and vehicle-related services. This policy explains how we collect, use and protect personal information when you use our website and services.
 
@@ -108,7 +108,7 @@ We may update this policy as our services or data practices change. The current 
 For privacy questions or requests, contact:
 
 **TNPLab Pvt Ltd — WESTMOTIVE**  
-**Email:**s7515722@gmail.com
+**Email:**info@westmotive.com
 **Address:**F-318 Rajharsh Colony Kolar Road Bhopal (M.P.)-462042
             </p>
           </div>

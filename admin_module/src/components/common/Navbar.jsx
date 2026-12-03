@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../config/api";
 import { useNavigate } from "react-router-dom";
 import {
   FiBell,
@@ -63,7 +64,7 @@ export default function Navbar({onMenuClick}) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/logout",
+        `${API_BASE_URL}/api/admin/logout`,
         {
           method: "POST",
           credentials: "include",

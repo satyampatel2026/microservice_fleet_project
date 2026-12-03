@@ -61,12 +61,12 @@ export default function Footer() {
           </h3>
 
           <p className="text-sm leading-7 text-gray-400">
-            Have questions about WESTMOTIVE? We'd love to hear from you.
+            Have questions about WESTMOTIVE ? We'd love to hear from you.
           </p>
 
           <div className="mt-6 flex items-center gap-3 text-sm text-gray-400">
             <Mail size={18} className="text-violet-400" />
-            <span>s7515722@gmail.com</span>
+            <span>info@westmotive.com</span>
           </div>
 
           <div className="mt-4 flex items-center gap-3 text-sm text-gray-400">

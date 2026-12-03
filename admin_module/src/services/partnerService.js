@@ -1,5 +1,6 @@
+import { API_BASE_URL } from "../config/api";
 
-const API_URL = "http://localhost:5000/api/admin";
+const API_URL = `${API_BASE_URL}/api/admin`;
 
 // Common API request function
 async function request(endpoint, options = {}) {
@@ -134,7 +135,7 @@ export async function updateService(serviceId, serviceData) {
 
 export async function getPartnerServiceCatalog() {
   const response = await fetch(
-    "http://localhost:5000/api/partner/service-catalog",
+    `${API_BASE_URL}/api/partner/service-catalog`,
     {
       method: "GET",
       credentials: "include",

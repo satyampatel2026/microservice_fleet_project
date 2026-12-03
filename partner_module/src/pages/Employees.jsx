@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { API_BASE_URL } from "../config/api";
 import Swal from "sweetalert2";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -6,7 +7,7 @@ import { Plus, Users, Search, RefreshCw, Pencil, Power, X, Loader2, UserRound } 
 import Layout from "../layouts/Layout";
 
 // VITE_API_URL should be the gateway origin, e.g. http://localhost:5000
-const API_URL = `${("http://localhost:5000").replace(/\/$/, "")}/api/partners/me/employees`;
+const API_URL =  `${API_BASE_URL}/api/partners/me/employees`;
 const emptyForm = { name: "", mobile: "", role: "" };
 
 const toast = (icon, title) => Swal.fire({

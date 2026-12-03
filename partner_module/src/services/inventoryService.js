@@ -1,4 +1,6 @@
-const inventoryUrl = "http://localhost:5000/api/partners/me/inventory";
+import { API_BASE_URL } from "../config/api";
+
+const inventoryUrl = `${API_BASE_URL}/api/partners/me/inventory`;
 
 async function request(path, options = {}) {
   const response = await fetch(inventoryUrl + path, {

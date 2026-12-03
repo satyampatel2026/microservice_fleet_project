@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:5000/api/admin/clients";
+import { API_BASE_URL } from "../config/api";
+
+const API_URL = `${API_BASE_URL}/api/admin/clients`;
 
 async function request(url, method = "GET", body) {
   const options = { method, credentials: "include" };

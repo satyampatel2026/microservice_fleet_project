@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../config/api";
 import { Link } from "react-router-dom";
 
-const commissionUrl = "http://localhost:5000/api/admin/finance/commission";
+const commissionUrl = `${API_BASE_URL}/api/admin/finance/commission`;
 
 async function readResponse(response) {
   const data = await response.json().catch(() => ({}));

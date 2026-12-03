@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { API_BASE_URL } from "../../config/api";
 import Swal from "sweetalert2";
 import { ArrowDownUp, ChevronDown, Eye, X, Wrench, Layers3, CheckCircle2, FileText, ExternalLink, Search, RefreshCw, ClipboardCheck } from "lucide-react";
 import { getPartners, updatePartnerStatus, getPartnerServiceCatalog, getKycDetails, verifyKyc, rejectKyc } from "../../services/partnerService";
@@ -10,6 +11,7 @@ export default function PartnersPage() {
   const [catalog, setCatalog] = useState([]);
   const [catalogError, setCatalogError] = useState("");
   const [search, setSearch] = useState("");
+  
   const [status, setStatus] = useState("");
   const [kycStatus, setKycStatus] = useState("");
   const [sort, setSort] = useState("");
@@ -174,8 +176,6 @@ function KycRejectModal({ open, rejectionReason, rejectError, actionLoading, onC
   return <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4"><section role="dialog" aria-modal="true" aria-labelledby="reject-title" className="partner-modal-panel w-full max-w-md rounded-xl bg-white p-5 shadow-xl"><h3 id="reject-title" className="text-sm font-semibold">Reject KYC</h3><p className="mt-1 text-xs text-slate-500">Provide a reason (10–255 characters).</p><label htmlFor="rejection-reason" className="mt-4 block text-xs font-medium">Rejection Reason</label><textarea id="rejection-reason" rows={4} maxLength={255} value={rejectionReason} disabled={actionLoading} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(rejectError)} aria-describedby="reject-error" className="mt-2 w-full resize-none rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-violet-400" /><div className="mt-1 flex justify-between gap-3 text-[11px]"><p id="reject-error" role="alert" className="text-red-600">{rejectError}</p><span className="text-slate-400">{rejectionReason.length}/255</span></div><div className="mt-4 flex justify-end gap-2"><button type="button" disabled={actionLoading} onClick={onCancel} className="rounded-lg border px-3 py-2 text-xs">Cancel</button><button type="button" disabled={actionLoading} onClick={onReject} className="rounded-lg bg-red-600 px-3 py-2 text-xs text-white disabled:opacity-50">{actionLoading ? "Rejecting..." : "Reject KYC"}</button></div></section></div>;
 }
 
-const BACKEND_URL = "http://localhost:5000";
-
 function KycReview({
   kycId,
   onClose,
@@ -216,7 +216,7 @@ function KycReview({
   const getDocumentUrl = (documentPath, documentType) => {
   if (!documentPath || !kyc?.kyc_id) return null;
 
-  return `${BACKEND_URL}/api/admin/kyc/${kyc.kyc_id}/document/${documentType}`;
+  return `${API_BASE_URL}/api/admin/kyc/${kyc.kyc_id}/document/${documentType}`;
 };
 
   const handleVerify = async () => {
