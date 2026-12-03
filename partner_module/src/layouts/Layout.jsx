@@ -1,8 +1,8 @@
 
 import { useState } from "react";
-import Sidebar from "../components/sidebar";
-import Navbar from "../components/navbar";
-import Footer from "../components/footer";
+import Sidebar from "../components/Sidebar";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const SIDEBAR_WIDTH = "272px";
 
