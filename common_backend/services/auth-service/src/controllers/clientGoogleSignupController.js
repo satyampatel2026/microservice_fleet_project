@@ -192,7 +192,7 @@ async function signupWithGoogle(req, res) {
     res.cookie("client_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: "strict",
       maxAge: 24 * 60 * 60 * 1000,
       path: "/",
     });

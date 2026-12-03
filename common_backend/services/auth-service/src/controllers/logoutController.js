@@ -1,8 +1,9 @@
 const logoutUser = (req, res) => {
   res.clearCookie("admin_token", {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
   });
 
   return res.status(200).json({
@@ -14,8 +15,9 @@ const logoutUser = (req, res) => {
 const logoutPartner = (req, res) => {
   res.clearCookie("partner_token", {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
   });
 
   return res.status(200).json({

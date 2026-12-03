@@ -106,9 +106,10 @@ const primaryRole = roles.includes("SUPER ADMIN")
 
     res.cookie("admin_token", token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
       maxAge: 24 * 60 * 60 * 1000,
+      path: "/",
     });
 
     return res.status(200).json({

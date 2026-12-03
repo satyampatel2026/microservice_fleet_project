@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const ADMIN_SERVICE_URL =process.env.ADMIN_SERVICE_URL || "http://localhost:5002";
 
 const adminAuthMiddleware = async (req, res, next) => {
   try {
@@ -34,7 +35,7 @@ const adminAuthMiddleware = async (req, res, next) => {
 
     // Current status aur roles Admin Service se verify karo
     const response = await fetch(
-      `http://localhost:5002/internal/admin/users/${userId}/authorization`,
+      `${ADMIN_SERVICE_URL}/internal/admin/users/${userId}/authorization`,
       {
         headers: {
           "x-internal-service-key":
@@ -63,7 +64,8 @@ const adminAuthMiddleware = async (req, res, next) => {
     if (authorization.status !== "active") {
       res.clearCookie("admin_token", {
         httpOnly: true,
-        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
         path: "/",
       });
 
