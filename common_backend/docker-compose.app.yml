@@ -66,6 +66,7 @@ services:
       CLIENT_SERVICE_URL: http://client-service:5004
       PARTNER_SERVICE_URL: http://partner-service:5003
       PAYMENT_SERVICE_URL: http://payment-service:5006
+      ADMIN_SERVICE_URL: http://admin-service:5002
     depends_on:
       - mysql
     restart: unless-stopped
