@@ -44,7 +44,7 @@ export default function Footer() {
               How It Works
             </Link>
 
-            <Link to="/#about" className="hover:text-white">
+            <Link to="/about" className="hover:text-white">
               About Us
             </Link>
 
