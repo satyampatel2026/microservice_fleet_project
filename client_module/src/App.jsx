@@ -48,6 +48,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/about" element={ <div className="min-h-screen bg-[#090b12]">
       <Navbar />
       <main>
